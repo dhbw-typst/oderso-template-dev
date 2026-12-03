@@ -136,31 +136,34 @@
     pagebreak(weak: true)
 
     let statuatory-declaration = if course-year < 24 {
-      linguify-content("statutory-declaration-note-dhbw-old", args: (
+      context linguify-content("statutory-declaration-note-dhbw-old", args: (
         author-count: authors.len(),
         title: title-long,
         type: thesis-type,
       ))
     } else {
-      linguify-content("statutory-declaration-note-dhbw", args: (
+      context linguify-content("statutory-declaration-note-dhbw", args: (
         author-count: authors.len(),
       ))
     }
 
     let statuatory-declaration-printed = if course-year < 24 {
-      linguify-content(
+      context linguify-content(
         "statutory-declaration-note-dhbw-old-printed",
         args: (
           author-count: authors.len(),
         ),
       )
     } else {
-      linguify-content("statutory-declaration-note-dhbw-printed", args: (
-        author-count: authors.len(),
-      ))
+      context linguify-content(
+        "statutory-declaration-note-dhbw-printed",
+        args: (
+          author-count: authors.len(),
+        ),
+      )
     }
 
-    align(center, heading(
+    align(center, context heading(
       linguify-content("statutory-declaration"),
       level: 1,
     ))
@@ -172,7 +175,7 @@
 
     if course-year >= 24 and ai-entries.len() > 0 {
       linebreak()
-      linguify-content("statutory-declaration-note-dhbw-ai")
+      context linguify-content("statutory-declaration-note-dhbw-ai")
     }
 
     set grid.cell(align: left, inset: (x: 1em, y: 0.3em))
@@ -191,12 +194,12 @@
   let confidentiality-clause-generator(config) = {
     pagebreak()
     [#[] <_confidentiality-clause>]
-    align(center, heading(
+    align(center, context heading(
       linguify-content("confidentiality-agreement"),
       level: 1,
     ))
 
-    linguify-content("confidentiality-agreement-note-dhbw")
+    context linguify-content("confidentiality-agreement-note-dhbw")
   }
 
   // AI acknowledgement generator
@@ -211,7 +214,7 @@
     }
 
     pagebreak(weak: true)
-    align(center, heading(
+    align(center, context heading(
       linguify-content("ai-acknowledgement-heading-dhbw"),
       level: 1,
     ))
@@ -224,8 +227,8 @@
       columns: (auto, 1fr),
       table-content: (
         table.header(
-          linguify-content("tool"),
-          linguify-content("usage-description"),
+          context linguify-content("tool"),
+          context linguify-content("usage-description"),
         ),
         ..table-cells,
       ),

@@ -140,31 +140,34 @@
     pagebreak(weak: true)
 
     let statuatory-declaration = if course-year < 24 {
-      linguify-content("statutory-declaration-note-dhbw-old", args: (
+      context linguify-content("statutory-declaration-note-dhbw-old", args: (
         author-count: authors.len(),
         title: title-long,
         type: thesis-type,
       ))
     } else {
-      linguify-content("statutory-declaration-note-dhbw", args: (
+      context linguify-content("statutory-declaration-note-dhbw", args: (
         author-count: authors.len(),
       ))
     }
 
     let statuatory-declaration-printed = if course-year < 24 {
-      linguify-content(
+      context linguify-content(
         "statutory-declaration-note-dhbw-old-printed",
         args: (
           author-count: authors.len(),
         ),
       )
     } else {
-      linguify-content("statutory-declaration-note-dhbw-printed", args: (
-        author-count: authors.len(),
-      ))
+      context linguify-content(
+        "statutory-declaration-note-dhbw-printed",
+        args: (
+          author-count: authors.len(),
+        ),
+      )
     }
 
-    align(center, heading(
+    align(center, context heading(
       linguify-content("statutory-declaration"),
       level: 1,
     ))
@@ -190,12 +193,12 @@
   let confidentiality-clause-generator(config) = {
     pagebreak(weak: true)
     [#[] <_confidentiality-clause>]
-    align(center, heading(
+    align(center, context heading(
       linguify-content("confidentiality-agreement"),
       level: 1,
     ))
 
-    linguify-content("confidentiality-agreement-note-dhbw")
+    context linguify-content("confidentiality-agreement-note-dhbw")
   }
 
   // AI declaration form generator

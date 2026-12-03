@@ -99,5 +99,5 @@
 /// Used throughout the template to render localised strings.
 /// -> content
 #let linguify-content(..args) = {
-  context eval(linguify-raw(..args), mode: "markup")
+  eval(linguify-raw(..args), mode: "markup")
 }

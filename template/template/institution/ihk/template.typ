@@ -110,12 +110,12 @@
     let submission-date = _submission-date(config.general.metadata)
     let sd-cfg = config.front-back-matter.statutory-declaration
     pagebreak(weak: true)
-    align(center, heading(
+    align(center, context heading(
       linguify-content("statutory-declaration"),
       level: 1,
     ))
 
-    linguify-content("statutory-declaration-note-dhbw", args: (
+    context linguify-content("statutory-declaration-note-dhbw", args: (
       author-count: authors.len(),
     ))
 
@@ -135,12 +135,12 @@
   let confidentiality-clause-generator(config) = {
     pagebreak(weak: true)
     [#[] <_confidentiality-clause>]
-    align(center, heading(
+    align(center, context heading(
       linguify-content("confidentiality-agreement"),
       level: 1,
     ))
 
-    linguify-content("confidentiality-agreement-note-ihk")
+    context linguify-content("confidentiality-agreement-note-ihk")
   }
 
   cfg = merge-configs(

@@ -34,7 +34,6 @@
     "lang" in cfg.general.metadata
   )
   set-database(eval(load-ftl-data("l10n", ("en", "de"))))
-  set bibliography(title: config.util.linguify-content("bibliography"))
   set document(title: cfg.general.metadata.at("title-long", default: none))
 
   let typography = cfg.general.typography
