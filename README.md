@@ -55,3 +55,78 @@ To change the LTeX+ spell checker language from default English to German naviga
 [Nix shells](https://nixos.wiki/wiki/Development_environment_with_nix-shell) allow you to create a temporary shell with all dependencies installed.
 
 Run `nix develop --command $SHELL` or `direnv allow` depending on your setup. From inside the resulting shell run `code .` to start VSCode with the installed dependencies.
+
+## Customization Architecture
+
+### Document Components
+
+```
+- coversheet
+- frontmatter (postion < 0)
+    - frontbackmatter-header
+    - frontbackmatter-footer
+- body
+    - body-header
+    - body-footer
+- backmatter (postion >= 0)
+- appendix
+    - appendix-toc
+    - appendix-header
+    - appendix-footer
+
+frontbackmatter:
+    - toc (base)
+    - acknowledgements (base)
+    - abstracts (base)
+    - figure-listings (base)
+```
+
+1. Base
+    Defaults for base frontbackmatter component positions, despite that no defaults (using typst defaults, no headers, footers, coversheet)
+2. Theme
+    Sets defaults (and producers) for relevant general, component and frontbackmatter components. Expects following layers to configer semantic information (e.g. provide a title if required by a theme). Provides producers for institution components if they differ between themes.
+3. Institution
+    Configures metadata and adjusts configurations to be institution compliant. Provides producers for institution components if they are the same for all themes.
+4. Customization
+    Allows the user to override values of previous layers
+
+Each setting has one API home: drafting uses `feature.drafting`, reusable visual
+presets use `theme.shared`, and page totals use `component.body.footer` (or another
+footer scope). Common matter, including statutory declarations and confidentiality
+clauses, uses `frontbackmatter`; institution-local namespaces contain only distinct
+AI declarations/forms. See `docs/customization.typ` for the configuration contracts.
+
+```typ
+#show: project.with(
+    // Specify theme
+    theme.spotless(),
+    // Specify institution
+    institution.dhbw-ka.setup(
+        authors: (
+            (
+                firstname: "Marvin",
+                lastname: "Fuchs",
+            ),
+            ...
+        )
+    ),
+    // Specify general front/backmatter
+    frontbackmatter.acknowledgements(
+        text: [
+            Thanks to my mom!
+        ],
+    ),
+    // Institution specific front/backmatter
+    institution.dhbw-ka.frontbackmatter.ai-declaration(
+        ...
+    )
+    // component specific configuration
+    component.frontmatter.header(
+        ...
+    )
+    // Optional capabilities use feature; general owns metadata, layout, typography.
+    feature.print(
+        ...
+    )
+)
+```

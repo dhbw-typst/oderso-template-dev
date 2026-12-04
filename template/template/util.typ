@@ -2,10 +2,11 @@
 
 #import "@preview/linguify:0.5.0": linguify-raw
 #import "@preview/glossarium:0.5.10": print-glossary
+#import "config/lib.typ" as config
+#import "config/state.typ": _in-outline
 
-/// Internal state to track whether we are currently rendering an outline.
-/// -> state
-#let __in-outline = state("in-outline", false)
+
+
 
 /// Creates a caption that conditionally includes a source reference.
 ///
@@ -27,7 +28,7 @@
   /// The source reference (typically a citation like `[@source]`). -> content
   source,
 ) = context {
-  if __in-outline.at(here()) {
+  if _in-outline.at(here()) {
     caption-text
   } else {
     caption-text + " " + source
@@ -97,7 +98,7 @@
   set figure(numbering: "I")
   set figure.caption(position: top)
   show figure.caption.where(kind: table): it => context {
-    if __in-outline.at(here()) {
+    if _in-outline.at(here()) {
       it.supplement + " " + it.counter.display() + it.separator + it.body
     } else {
       upper(it.supplement) + " " + it.counter.display()
@@ -245,9 +246,7 @@
   )
 }
 
-#let __linguify-content(..args) = {
-  eval(linguify-raw(..args), mode: "markup")
-}
+
 
 /// Displays a glossary without interfering with the glossary shown at the end of the document.
 ///

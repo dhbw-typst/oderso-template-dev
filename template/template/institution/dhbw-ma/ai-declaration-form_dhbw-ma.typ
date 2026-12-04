@@ -1,5 +1,6 @@
 //Declaration form for the use of AI-based tools in Projektarbeiten at DHBW Mannheim.
-#import "../utils.typ": __linguify-content
+#import "../../config/lib.typ" as config
+#let linguify-content = config.util.linguify-content
 
 #let ai-declaration-form(
   digital: true,
@@ -127,13 +128,13 @@
   // returns a rectangle (checked if the exam type equals the thesis type) and the thesis type
   let fill-check-rec(kind) = {
     if (not kind.starts-with("Projektarbeit")) {
-      return (rec(kind) + " " + context __linguify-content(lower(kind)))
+      return (rec(kind) + " " + context linguify-content(lower(kind)))
     } else {
       let a = lower(kind).split(" ")
       return (
         rec(kind)
           + " "
-          + context __linguify-content(a.at(0), args: (
+          + context linguify-content(a.at(0), args: (
             thesis-number: upper(a.at(1)),
           ))
       )
@@ -157,13 +158,13 @@
     inset: 0cm,
     align(left, context heading(
       level: 1,
-    )[#__linguify-content("ai-dec-title")]),
-    align(right, image("DHBW-Logo.svg", width: 100%)),
+    )[#linguify-content("ai-dec-title")]),
+    align(right, image("../assets/DHBW-Logo.svg", width: 100%)),
   )
 
   v(0.7cm)
 
-  context heading(level: 2, outlined: false)[#__linguify-content(
+  context heading(level: 2, outlined: false)[#linguify-content(
     "ai-dec-personal-information",
   )]
 
@@ -177,26 +178,24 @@
       columns: (60%, 40%),
       text(size: font-size-normal)[#field-name],
       text(size: font-size-normal)[#field-identification-number],
-      grid.cell(stroke: (top: 1pt))[#context __linguify-content(
+      grid.cell(stroke: (top: 1pt))[#context linguify-content(
         "ai-dec-last-first-name",
       )],
-      grid.cell(stroke: (top: 1pt))[#context __linguify-content(
+      grid.cell(stroke: (top: 1pt))[#context linguify-content(
         "ai-dec-matriculation-number",
       )],
       grid.cell(inset: lineSpacing, colspan: 2)[],
       text(size: font-size-normal)[#field-address],
       text(size: font-size-normal)[#field-course],
-      grid.cell(stroke: (top: 1pt))[#context __linguify-content(
+      grid.cell(stroke: (top: 1pt))[#context linguify-content(
         "ai-dec-address",
       )],
-      grid.cell(stroke: (top: 1pt))[#context __linguify-content(
-        "ai-dec-course",
-      )],
+      grid.cell(stroke: (top: 1pt))[#context linguify-content("ai-dec-course")],
       grid.cell(inset: lineSpacing, colspan: 2)[],
       text(size: font-size-normal)[#field-email],
       text(size: font-size-normal)[#field-mobile-number],
-      grid.cell(stroke: (top: 1pt))[#context __linguify-content("ai-dec-mail")],
-      grid.cell(stroke: (top: 1pt))[#context __linguify-content(
+      grid.cell(stroke: (top: 1pt))[#context linguify-content("ai-dec-mail")],
+      grid.cell(stroke: (top: 1pt))[#context linguify-content(
         "ai-dec-tel-number",
       )],
     )
@@ -205,7 +204,7 @@
 
     grid(
       columns: (3.4cm, 5.9cm, 8cm),
-      text(size: font-size-normal)[#context __linguify-content(
+      text(size: font-size-normal)[#context linguify-content(
         "ai-dec-for-module",
       )],
       grid.cell(colspan: 2, text(
@@ -216,13 +215,13 @@
         colspan: 2,
         stroke: (top: 1pt),
         align: center,
-      )[#context __linguify-content("ai-dec-module-semester")],
-      text(size: font-size-normal)[#context __linguify-content(
+      )[#context linguify-content("ai-dec-module-semester")],
+      text(size: font-size-normal)[#context linguify-content(
         "ai-dec-have-to-on",
       )],
       grid.cell(colspan: 2, text(size: font-size-normal)[#field-date]),
       [],
-      grid.cell(stroke: (top: 1pt), align: center)[#context __linguify-content(
+      grid.cell(stroke: (top: 1pt), align: center)[#context linguify-content(
         "ai-dec-deadline-date",
       )],
       [],
@@ -233,7 +232,7 @@
 
   pad(right: 1cm)[
 
-    #context __linguify-content("ai-dec-following-examination")
+    #context linguify-content("ai-dec-following-examination")
     #v(0.35cm)
 
     #grid(
@@ -245,7 +244,7 @@
       grid.cell(colspan: 3)[],
       grid.cell(align: center, stroke: (top: 1pt), text(
         size: font-size-small,
-      )[#context __linguify-content("specific-descr")]),
+      )[#context linguify-content("specific-descr")]),
       grid.cell(colspan: 4, inset: (top: 0.15cm, bottom: 0pt))[],
       [#fill-check-rec("Seminararbeit")],
       [#fill-check-rec("Bachelorarbeit")],
@@ -253,7 +252,7 @@
 
     #v(2.2cm)
 
-    #context __linguify-content("ai-dec-intro")
+    #context linguify-content("ai-dec-intro")
   ]
 
   v(1cm)
@@ -265,14 +264,14 @@
       show text: strong
       list(
         spacing: 0.6cm,
-        [#context __linguify-content(
+        [#context linguify-content(
           "ai-dec-informed-performance-restrictions",
         )],
-        [#context __linguify-content("ai-dec-independence-controlling")],
-        [#context __linguify-content("ai-dec-scientific-independent-work")],
-        [#context __linguify-content("ai-dec-scientific-responsibility")],
-        [#context __linguify-content("ai-dec-no-other-tools")],
-        [#context __linguify-content("ai-dec-all-specified")],
+        [#context linguify-content("ai-dec-independence-controlling")],
+        [#context linguify-content("ai-dec-scientific-independent-work")],
+        [#context linguify-content("ai-dec-scientific-responsibility")],
+        [#context linguify-content("ai-dec-no-other-tools")],
+        [#context linguify-content("ai-dec-all-specified")],
       )
     }
   ]
@@ -282,8 +281,8 @@
   pad(right: 1.1cm)[
     #set par(justify: true)
 
-    #underline(context __linguify-content("ai-dec-title-products-first"))
-    #context __linguify-content("ai-dec-title-products-second")
+    #underline(context linguify-content("ai-dec-title-products-first"))
+    #context linguify-content("ai-dec-title-products-second")
     #{
       if (digital) {
         v(0.7cm)
@@ -296,24 +295,24 @@
 
     #v(1.3cm)
 
-    #context __linguify-content("ai-dec-title-used-functions")
+    #context linguify-content("ai-dec-title-used-functions")
     #v(1cm)
 
-    - #context __linguify-content("ai-dec-topic-structure")
+    - #context linguify-content("ai-dec-topic-structure")
     #v(1cm)
     #text-area(content: field-topic)
 
-    - #context __linguify-content("ai-dec-topic-processing")
+    - #context linguify-content("ai-dec-topic-processing")
     #v(1cm)
     #text-area(content: topic-editing)
 
-    - #context __linguify-content("ai-dec-research-choose")
+    - #context linguify-content("ai-dec-research-choose")
     #v(1cm)
     #text-area(content: research)
 
     #set par(justify: false)
 
-    - #context __linguify-content("ai-dec-formal-design")
+    - #context linguify-content("ai-dec-formal-design")
     #v(1cm)
     #text-area(content: design)
   ]
@@ -322,9 +321,9 @@
 
   pad(right: 0.5cm)[
     #block(stroke: 0.5pt, inset: 3pt)[
-      #context __linguify-content("notice")
+      #context linguify-content("notice")
 
-      #context __linguify-content("ai-dec-notice")
+      #context linguify-content("ai-dec-notice")
     ]
   ]
   v(1.6cm)
@@ -338,8 +337,8 @@
     column-gutter: 0.5cm,
     align(bottom, text(size: font-size-normal, field-signature)),
     place(bottom, signature),
-    grid.cell(stroke: (top: 1pt), [#context __linguify-content("place-date")]),
-    grid.cell(stroke: (top: 1pt), [#context __linguify-content(
+    grid.cell(stroke: (top: 1pt), [#context linguify-content("place-date")]),
+    grid.cell(stroke: (top: 1pt), [#context linguify-content(
       "signature-student",
     )]),
   )
@@ -363,9 +362,9 @@
   exam-type: "Projektarbeit I", //"Projektarbeit I", "Projektarbeit II", "Seminararbeit",   Bachelorarbeit"
   product-name: "ChatGPT, DeepL",
   topic: "Automatisierung von Geschäftsprozessen",
-  topic-editing: context __linguify-content("ai-dec-structure"),
-  research: context __linguify-content("ai-dec-research-ai"),
-  design: context __linguify-content("ai-dec-generation-correction"),
+  topic-editing: context linguify-content("ai-dec-structure"),
+  research: context linguify-content("ai-dec-research-ai"),
+  design: context linguify-content("ai-dec-generation-correction"),
   signature-city: "Mannheim",
   signature-date: datetime
     .today()
