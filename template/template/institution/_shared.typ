@@ -37,15 +37,6 @@
   date
 }
 
-#let _course-year(authors) = {
-  let course = authors.first().at("course", default: none)
-  assert(
-    type(course) == str and course.find(regex("\d+")) != none,
-    message: "Statutory declaration requires author.course containing a course year; supply it or disable the declaration",
-  )
-  int(course.find(regex("\d+")))
-}
-
 #let _signature-line(
   digital: true,
   city: none,

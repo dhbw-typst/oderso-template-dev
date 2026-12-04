@@ -1,9 +1,7 @@
 // LTeX: enabled=false
 
 #import "@preview/linguify:0.5.0": linguify, linguify-raw
-#import "../_shared.typ": (
-  _course-year, _require-authors, _signature-line, _submission-date,
-)
+#import "../_shared.typ": _require-authors, _signature-line, _submission-date
 #import "../../config/lib.typ" as config
 #let merge-config = config.util.merge-config
 #let merge-configs = config.util.merge-configs
@@ -129,40 +127,23 @@
   let statutory-declaration-generator(config) = {
     let metadata = config.general.metadata
     let authors = _require-authors(metadata, "Statutory declaration")
-    let course-year = _course-year(authors)
-    let title-long = metadata.at("title-long", default: none)
-    let thesis-type = metadata.at("thesis-type", default: none)
     let submission-date = _submission-date(metadata)
     let sd-cfg = config.front-back-matter.statutory-declaration
     pagebreak(weak: true)
 
-    let statuatory-declaration = if course-year < 24 {
-      context linguify-content("statutory-declaration-note-dhbw-old", args: (
+    let statuatory-declaration = context linguify-content(
+      "statutory-declaration-note-dhbw",
+      args: (
         author-count: authors.len(),
-        title: title-long,
-        type: thesis-type,
-      ))
-    } else {
-      context linguify-content("statutory-declaration-note-dhbw", args: (
-        author-count: authors.len(),
-      ))
-    }
+      ),
+    )
 
-    let statuatory-declaration-printed = if course-year < 24 {
-      context linguify-content(
-        "statutory-declaration-note-dhbw-old-printed",
-        args: (
-          author-count: authors.len(),
-        ),
-      )
-    } else {
-      context linguify-content(
-        "statutory-declaration-note-dhbw-printed",
-        args: (
-          author-count: authors.len(),
-        ),
-      )
-    }
+    let statuatory-declaration-printed = context linguify-content(
+      "statutory-declaration-note-dhbw-printed",
+      args: (
+        author-count: authors.len(),
+      ),
+    )
 
     align(center, context heading(
       linguify-content("statutory-declaration"),
