@@ -34,12 +34,7 @@
 
 #let _submission-date(metadata) = {
   let date = metadata.at("submission-date", default: none)
-  if type(date) == datetime {
-    date.display(metadata.at(
-      "submission-date-format",
-      default: "[day].[month].[year]",
-    ))
-  } else { date }
+  date
 }
 
 #let _course-year(authors) = {
@@ -55,7 +50,6 @@
   digital: true,
   city: none,
   date: none,
-  date-format: "[day].[month].[year]",
   author: (:),
 ) = {
   let signature-content = if digital {

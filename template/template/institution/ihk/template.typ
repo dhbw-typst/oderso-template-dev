@@ -49,8 +49,6 @@
   ),
   /// Submission date of the thesis. -> str
   submission-date: datetime.today().display("[day].[month].[year]"),
-  /// Format string for displaying the submission date. -> str
-  submission-date-format: "[day].[month].[year]",
   /// Duration of the thesis processing period in weeks. -> int | none
   processing-period-weeks: none,
   /// Name of the training company. -> str
@@ -88,7 +86,6 @@
     examination: examination,
     training-occupation: training-occupation,
     submission-date: submission-date,
-    submission-date-format: submission-date-format,
     processing-period-weeks: processing-period-weeks,
     company-name: company-name,
     company-city: company-city,

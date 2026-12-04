@@ -4,7 +4,6 @@
 /// submission-date, examination, study, company, and supervisors). Institution
 /// generators read the effective values, not setup-time snapshots. Explicit
 /// submission-info and misc-key-value remain low-level cover escape hatches.
-/// Datetime submission dates use submission-date-format at render time.
 /// -> dictionary
 #let metadata(
   ..metadata,
