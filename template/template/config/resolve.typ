@@ -2,7 +2,6 @@
 #import "util.typ": get-config, merge-config
 #import "validation.typ" as validation
 #import "../component/_shared.typ": _normalize-margin
-#import "../feature/codly.typ": _codly-rule
 #import "../feature/drafting.typ": _notes
 #import "../feature/print.typ": _output-policy, _print-margin
 
@@ -145,20 +144,6 @@
     type(code.at("options", default: (:))) == dictionary,
     message: "Codly options must be a dictionary",
   )
-  if "codly" in cfg.feature and code.at("enable", default: true) {
-    let defaults = (
-      "feature-codly": (
-        order: -2000,
-        function: _codly-rule(
-          code + (options: code.at("options", default: (:))),
-        ),
-      ),
-    )
-    cfg.component.insert("show-rules", merge-config(defaults, cfg.component.at(
-      "show-rules",
-      default: (:),
-    )))
-  }
   let drafting = cfg.feature.at("drafting", default: (:))
   let notes-position = drafting.at("notes-position", default: none)
   assert(

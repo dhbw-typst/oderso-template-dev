@@ -75,10 +75,9 @@
     shared.urls(),
     shared.notes(),
     feature.codly(
-      zebra-fill: none,
-      display-icon: false,
-      display-name: false,
-      number-align: right + top,
+      line: (fill: white),
+      lang: (display-icon: false, display-name: false),
+      number: (align: right + top),
     ),
     shared.watermark(),
   )
