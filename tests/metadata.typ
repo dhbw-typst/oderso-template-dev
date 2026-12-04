@@ -1,6 +1,5 @@
 #import "../template/template/lib.typ": *
 #let mode = sys.inputs.at("mode", default: "ka")
-#let year = sys.inputs.at("year", default: "23")
 #let old = (
   (
     firstname: "STALE_FIRST",
@@ -14,7 +13,7 @@
   (
     firstname: "EffectiveFirst",
     lastname: "EffectiveLast",
-    course: "TINF" + year + "B1",
+    course: "TINF24B1",
     matriculation-number: "EffectiveID",
     examinee-number: "EffectiveID",
   ),
@@ -58,8 +57,7 @@
     title-long: "EffectiveTitle",
     title-short: "EffectiveShort",
     thesis-type: "EffectiveType",
-    submission-date: datetime(year: 2026, month: 11, day: 22),
-    submission-date-format: "[year]-[month]-[day]",
+    submission-date: "2026-11-22",
     examination: "EffectiveExamination",
     study: "EffectiveStudy",
     training-occupation: "EffectiveTraining",
@@ -115,17 +113,5 @@ Body.
   if mode != "ihk" {
     assert(texts.contains("EffectiveAI"))
     assert(texts.contains("EffectiveStudy"))
-    if year == "23" {
-      assert(
-        texts.matches(regex("EffectiveTitle")).len() >= 2,
-        message: "Course-year-dependent old declaration did not use final title",
-      )
-    } else {
-      assert.eq(
-        texts.matches(regex("EffectiveTitle")).len(),
-        1,
-        message: "Final course year did not select the new declaration",
-      )
-    }
   } else { assert(texts.contains("EffectiveTraining")) }
 }

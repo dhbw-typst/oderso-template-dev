@@ -34,28 +34,13 @@
 
 #let _submission-date(metadata) = {
   let date = metadata.at("submission-date", default: none)
-  if type(date) == datetime {
-    date.display(metadata.at(
-      "submission-date-format",
-      default: "[day].[month].[year]",
-    ))
-  } else { date }
-}
-
-#let _course-year(authors) = {
-  let course = authors.first().at("course", default: none)
-  assert(
-    type(course) == str and course.find(regex("\d+")) != none,
-    message: "Statutory declaration requires author.course containing a course year; supply it or disable the declaration",
-  )
-  int(course.find(regex("\d+")))
+  date
 }
 
 #let _signature-line(
   digital: true,
   city: none,
   date: none,
-  date-format: "[day].[month].[year]",
   author: (:),
 ) = {
   let signature-content = if digital {
@@ -79,10 +64,10 @@
     stroke: none,
     columns: (30mm, 30mm, 20mm, 80mm),
     ..signature-content, grid.hline(end: 2), grid.hline(start: 3),
-    linguify-content("place-of-signature"),
-    linguify-content("date-of-signature"),
+    context linguify-content("place-of-signature"),
+    context linguify-content("date-of-signature"),
     [],
-    grid.cell(linguify-content("signature"), align: center),
+    grid.cell(context linguify-content("signature"), align: center),
   ))
 }
 
@@ -120,18 +105,18 @@
     "submission-info" not in m and institution in ("ihk", "dhbw-ka", "dhbw-ma")
   ) {
     submission = if institution == "ihk" {
-      [#linguify-content("as-part-of-examination-ihk")
+      [#context linguify-content("as-part-of-examination-ihk")
 
         *#m.at("examination", default: none)*
 
-        #linguify-content("in-the-training-occupation")\
+        #context linguify-content("in-the-training-occupation")\
         #m.at("training-occupation", default: none)]
     } else {
-      [#linguify-content("as-part-of-examination-dhbw")
+      [#context linguify-content("as-part-of-examination-dhbw")
 
         *#m.at("examination", default: none)*
 
-        #linguify-content("in-field-of-study", args: (
+        #context linguify-content("in-field-of-study", args: (
           study: m.at("study", default: none),
         ))
 
@@ -156,17 +141,21 @@
     }
     let authors = _require-authors(m, "Coversheet", fields: fields)
     rows = (
-      linguify-content("submission-date"),
+      context linguify-content("submission-date"),
       _submission-date(m),
-      linguify-content("processing-duration"),
-      linguify-content("weeks", args: (
+      context linguify-content("processing-duration"),
+      context linguify-content("weeks", args: (
         count: m.at("processing-period-weeks", default: none),
       )),
-      if institution == "ihk" { linguify-content("examinee-number") } else {
+      if institution == "ihk" {
+        context linguify-content("examinee-number")
+      } else {
         (
-          linguify-content("matriculation-number")
-            + ", "
-            + linguify-content("course")
+          context (
+            linguify-content("matriculation-number")
+              + ", "
+              + linguify-content("course")
+          )
         )
       },
       authors
@@ -180,7 +169,7 @@
         and m.at("company-city", default: none) != none
     ) {
       rows += (
-        linguify-content("training-company"),
+        context linguify-content("training-company"),
         m.company-name + linebreak() + m.company-city,
       )
     }
@@ -188,7 +177,7 @@
       m.at("company-department", default: none) != none or institution == "ihk"
     ) {
       rows += (
-        linguify-content("department"),
+        context linguify-content("department"),
         m.at("company-department", default: none),
       )
     }
@@ -205,16 +194,16 @@
         or institution == "ihk"
     ) {
       rows += (
-        linguify-content("supervisor-at-training-company"),
+        context linguify-content("supervisor-at-training-company"),
         _supervisor(supervisor),
       )
     }
     if m.at("course-director", default: none) != none {
-      rows += (linguify-content("course-director"), m.course-director)
+      rows += (context linguify-content("course-director"), m.course-director)
     }
     if institution != "ihk" {
       rows += (
-        linguify-content("supervisor-at-university"),
+        context linguify-content("supervisor-at-university"),
         _supervisor(m.at("university-supervisor", default: none)),
       )
     }

@@ -6,12 +6,12 @@
   component.coversheet(enable: false),
   frontbackmatter.toc(enable: false),
   feature.codly(
-    display-icon: false,
-    display-name: false,
-    number-format: n => [#metadata(n)<codly-line>#n],
+    lang: (display-icon: false, display-name: false),
+    number: (numbering: n => [#metadata(n)<codly-line>#n]),
   ),
   feature.codly(enable: false),
-  feature.codly(fill: yellow.lighten(80%)),
+  feature.codly(line: (fill: yellow.lighten(80%))),
+  if mode == "theme" { feature.codly(theme: "dark") } else { (:) },
   if enabled { feature.codly(enable: true) } else { (:) },
   component.show-rules(show-key: "custom", show-order: 10, show-fun: it => {
     set text(fill: blue)

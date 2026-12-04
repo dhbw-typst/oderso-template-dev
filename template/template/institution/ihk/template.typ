@@ -49,8 +49,6 @@
   ),
   /// Submission date of the thesis. -> str
   submission-date: datetime.today().display("[day].[month].[year]"),
-  /// Format string for displaying the submission date. -> str
-  submission-date-format: "[day].[month].[year]",
   /// Duration of the thesis processing period in weeks. -> int | none
   processing-period-weeks: none,
   /// Name of the training company. -> str
@@ -88,7 +86,6 @@
     examination: examination,
     training-occupation: training-occupation,
     submission-date: submission-date,
-    submission-date-format: submission-date-format,
     processing-period-weeks: processing-period-weeks,
     company-name: company-name,
     company-city: company-city,
@@ -110,12 +107,12 @@
     let submission-date = _submission-date(config.general.metadata)
     let sd-cfg = config.front-back-matter.statutory-declaration
     pagebreak(weak: true)
-    align(center, heading(
+    align(center, context heading(
       linguify-content("statutory-declaration"),
       level: 1,
     ))
 
-    linguify-content("statutory-declaration-note-dhbw", args: (
+    context linguify-content("statutory-declaration-note-dhbw", args: (
       author-count: authors.len(),
     ))
 
@@ -135,12 +132,12 @@
   let confidentiality-clause-generator(config) = {
     pagebreak(weak: true)
     [#[] <_confidentiality-clause>]
-    align(center, heading(
+    align(center, context heading(
       linguify-content("confidentiality-agreement"),
       level: 1,
     ))
 
-    linguify-content("confidentiality-agreement-note-ihk")
+    context linguify-content("confidentiality-agreement-note-ihk")
   }
 
   cfg = merge-configs(

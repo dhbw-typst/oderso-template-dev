@@ -5,12 +5,12 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   discover_files:
     name: Discover main-*.typ files
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       matrix: ${{ steps.find_files.outputs.matrix }}
     steps:
@@ -31,7 +31,7 @@ jobs:
 
   discover_versions:
     name: Discover Typst versions
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       versions: ${{ steps.read_versions.outputs.versions }}
     steps:
@@ -45,13 +45,13 @@ jobs:
 
   check_formatting:
     name: Check Formatting
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install typstyle
         run: |
-          curl -L https://github.com/typstyle-rs/typstyle/releases/download/v0.15.1/typstyle-x86_64-unknown-linux-gnu -o typstyle
+          curl -L https://github.com/typstyle-rs/typstyle/releases/download/v0.15.3/typstyle-x86_64-unknown-linux-gnu -o typstyle
           chmod +x typstyle
       - name: Typstyle version
         run: ./typstyle --version
@@ -62,7 +62,7 @@ jobs:
   check_build:
     name: Check Build (${{ matrix.file_entry.file }}, typst ${{ matrix.typst_version }})
     needs: [discover_files, discover_versions]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -72,7 +72,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install typst
-        uses: typst-community/setup-typst@40d32bb6ccb235bd7f5164cb47cfd40a5ea3a314 # v5.2.0
+        uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
         with:
           typst-version: ${{ matrix.typst_version }}
       - name: Typst version
@@ -114,7 +114,7 @@ jobs:
     name: Check Build Result
     needs: [check_build, check_customization]
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Fail if any build failed
         if: needs.check_build.result != 'success' || needs.check_customization.result != 'success'
@@ -123,7 +123,7 @@ jobs:
   check_pdf:
     name: Check PDF parity (${{ matrix.file }})
     needs: [discover_files, discover_versions]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -134,9 +134,9 @@ jobs:
         with:
           path: new
       - name: Install typst
-        uses: typst-community/setup-typst@40d32bb6ccb235bd7f5164cb47cfd40a5ea3a314 # v5.2.0
+        uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
         with:
-          typst-version: ${{ fromJson(needs.discover_versions.outputs.versions)[0] }}
+          typst-version: ${{ matrix.typst_version }}
       - name: Typst version
         run: typst --version
       - name: Install Inter font
@@ -169,20 +169,20 @@ jobs:
           suppress-diff-error: false
       - name: Upload diff.pdf artifact
         if: steps.diff_check.outcome == 'failure'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: diff-pdf-${{ matrix.file }}.pdf
           archive: false
 
   upload_pr_number:
     name: Upload PR number
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: github.event_name == 'pull_request'
     steps:
       - name: Save and upload PR number
         run: echo "${{ github.event.pull_request.number }}" > pr-number.txt
       - name: Upload PR number artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pr-number
           path: pr-number.txt

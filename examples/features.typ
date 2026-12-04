@@ -4,8 +4,8 @@
 #show: project.with(
   general.typography.body(size: 11pt),
   component.page(margin: 2cm),
-  feature.codly(display-icon: false, display-name: false),
-  feature.codly(fill: luma(245)),
+  feature.codly(lang: (display-icon: false, display-name: false)),
+  feature.codly(line: (fill: luma(245))),
   feature.drafting(notes-listing: true, notes-position: 10, watermark: [Proof]),
   theme.shared.watermark(),
   theme.shared.notes(),

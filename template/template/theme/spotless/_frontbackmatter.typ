@@ -10,7 +10,7 @@
     return none
   }
   align(center + horizon, {
-    heading(outlined: false, numbering: none, [#text(
+    context heading(outlined: false, numbering: none, [#text(
       0.85em,
       smallcaps(linguify-content("acknowledgments")),
     )\ ])
@@ -29,7 +29,7 @@
   for a in entries {
     pagebreak(weak: true)
     align(center + horizon, {
-      heading(outlined: false, numbering: none, [#text(
+      context heading(outlined: false, numbering: none, [#text(
           0.85em,
           smallcaps(linguify-content("abstract")),
         )\ #text(
@@ -50,17 +50,19 @@
   // show level 1 headings in outline in a fancier way
   show outline.entry.where(level: 1): strong
   set par(leading: 0.65em)
-  outline(
-    title: linguify-content("table-of-contents"),
-    depth: 3,
-    indent: auto,
-    target: selector(heading).before(<_appendix-start>),
-  )
+  context {
+    outline(
+      title: linguify-content("table-of-contents"),
+      depth: 3,
+      indent: auto,
+      target: selector(heading).before(<_appendix-start>),
+    )
+  }
 }
 
 // Appendix TOC is a preset generator, so explicit none genuinely suppresses it.
 #let _appendix-toc(config) = {
-  heading(linguify-content("list-of-appendices"), numbering: none)
+  context heading(linguify-content("list-of-appendices"), numbering: none)
   outline(
     depth: 1,
     indent: auto,
@@ -80,7 +82,10 @@
   if library == none {
     return none
   }
-  library
+  context {
+    set bibliography(title: linguify-content("bibliography"))
+    library
+  }
 }
 
 /// Default generator for the glossary section. Renders the glossary heading
@@ -92,7 +97,7 @@
   if entries.len() == 0 {
     return none
   }
-  heading(linguify-content("glossary"))
+  context heading(linguify-content("glossary"))
   print-glossary(entries, ..gloss.at("print-options", default: (:)))
 }
 
@@ -105,7 +110,7 @@
   if entries.len() == 0 {
     return none
   }
-  heading(linguify-content("abbreviations"))
+  context heading(linguify-content("abbreviations"))
   print-glossary(entries, ..abbr.at("print-options", default: (:)))
 }
 
@@ -131,7 +136,7 @@
         and query(figure.where(kind: image)).len() > 0
     ) {
       pagebreak(weak: true)
-      heading(linguify-content("list-of-figures"))
+      context heading(linguify-content("list-of-figures"))
       outline(
         target: figure.where(kind: image).before(<_appendix-start>),
         title: none,
@@ -144,7 +149,7 @@
         and query(figure.where(kind: table)).len() > 0
     ) {
       pagebreak(weak: true)
-      heading(linguify-content("list-of-tables"))
+      context heading(linguify-content("list-of-tables"))
       outline(
         target: figure.where(kind: table).before(<_appendix-start>),
         title: none,
@@ -157,7 +162,7 @@
         and query(figure.where(kind: raw)).len() > 0
     ) {
       pagebreak(weak: true)
-      heading(linguify-content("list-of-code"))
+      context heading(linguify-content("list-of-code"))
       outline(
         target: figure.where(kind: raw).before(<_appendix-start>),
         title: none,

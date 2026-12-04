@@ -76,12 +76,12 @@ available through `dependency.codly`, `dependency.drafting`, and
 Feature presence activates by default. Omitted `enable` inherits any explicit
 value; option-only patches never re-enable an explicitly disabled feature.
 Disabling retains options; `enable: true` deliberately restores them later.
-Codly named options forward to the pinned package rather than duplicating template
-parameters. Dictionaries merge and arrays replace. Final configuration and
-initialization apply once through the stable `feature-codly` document rule
-(order -2000); existing keyed-rule composition/disabling/replacement still applies.
-Do not install `codly-init` again when using the adapter. Direct local package
-configuration can customize later content as before.
+Codly 2 component options are grouped by set rule, such as
+`feature.codly(lang: (display-icon: false), line: (fill: luma(245)))`;
+`block` configures `codly.set_`, and `theme` selects a preset. Dictionaries merge
+and arrays replace. The adapter applies the merged component rules in a scoped
+document-content layer and converts fenced code blocks with `codly.new`. Direct
+local Codly 2 rules remain available through `dependency.codly`.
 
 Drafting separates watermark/listing capability and placement from appearance.
 `notes-position: none` retains notes before the cover; an integer uses the shared

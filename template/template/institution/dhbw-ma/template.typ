@@ -1,9 +1,7 @@
 // LTeX: enabled=false
 
 #import "@preview/linguify:0.5.0": linguify, linguify-raw
-#import "../_shared.typ": (
-  _course-year, _require-authors, _signature-line, _submission-date,
-)
+#import "../_shared.typ": _require-authors, _signature-line, _submission-date
 #import "../../config/lib.typ" as config
 #let merge-config = config.util.merge-config
 #let merge-configs = config.util.merge-configs
@@ -58,8 +56,6 @@
   ),
   /// Submission date of the thesis. -> str
   submission-date: datetime.today().display("[day].[month].[year]"),
-  /// Format string for displaying dates. -> str
-  submission-date-format: "[day].[month].[year]",
   /// Duration of the thesis processing period in weeks. -> int | none
   processing-period-weeks: none,
   /// University supervisor dictionary with `firstname`, `lastname`,
@@ -113,7 +109,6 @@
     examination: examination,
     study: study,
     submission-date: submission-date,
-    submission-date-format: submission-date-format,
     processing-period-weeks: processing-period-weeks,
     university-supervisor: university-supervisor,
     company-name: company-name,
@@ -132,39 +127,25 @@
   let statutory-declaration-generator(config) = {
     let metadata = config.general.metadata
     let authors = _require-authors(metadata, "Statutory declaration")
-    let course-year = _course-year(authors)
-    let title-long = metadata.at("title-long", default: none)
-    let thesis-type = metadata.at("thesis-type", default: none)
     let submission-date = _submission-date(metadata)
     let sd-cfg = config.front-back-matter.statutory-declaration
     pagebreak(weak: true)
 
-    let statuatory-declaration = if course-year < 24 {
-      linguify-content("statutory-declaration-note-dhbw-old", args: (
+    let statuatory-declaration = context linguify-content(
+      "statutory-declaration-note-dhbw",
+      args: (
         author-count: authors.len(),
-        title: title-long,
-        type: thesis-type,
-      ))
-    } else {
-      linguify-content("statutory-declaration-note-dhbw", args: (
-        author-count: authors.len(),
-      ))
-    }
+      ),
+    )
 
-    let statuatory-declaration-printed = if course-year < 24 {
-      linguify-content(
-        "statutory-declaration-note-dhbw-old-printed",
-        args: (
-          author-count: authors.len(),
-        ),
-      )
-    } else {
-      linguify-content("statutory-declaration-note-dhbw-printed", args: (
+    let statuatory-declaration-printed = context linguify-content(
+      "statutory-declaration-note-dhbw-printed",
+      args: (
         author-count: authors.len(),
-      ))
-    }
+      ),
+    )
 
-    align(center, heading(
+    align(center, context heading(
       linguify-content("statutory-declaration"),
       level: 1,
     ))
@@ -190,12 +171,12 @@
   let confidentiality-clause-generator(config) = {
     pagebreak(weak: true)
     [#[] <_confidentiality-clause>]
-    align(center, heading(
+    align(center, context heading(
       linguify-content("confidentiality-agreement"),
       level: 1,
     ))
 
-    linguify-content("confidentiality-agreement-note-dhbw")
+    context linguify-content("confidentiality-agreement-note-dhbw")
   }
 
   // AI declaration form generator

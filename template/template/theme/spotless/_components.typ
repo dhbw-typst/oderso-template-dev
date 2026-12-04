@@ -51,7 +51,7 @@
 
         #presentation.submission-info
 
-        #linguify-content("by")
+        #context linguify-content("by")
 
         #for author in authors {
           [*#author.firstname #author.lastname*\ ]
@@ -88,7 +88,7 @@
           size: 12pt,
           weight: "bold",
           fill: gray,
-          linguify-content("confidentiality-stamp"),
+          context linguify-content("confidentiality-stamp"),
         )
       ])
     }
