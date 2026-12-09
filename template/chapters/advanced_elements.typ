@@ -94,7 +94,7 @@ You can reference labeled equations like other figures. @math-figure shows the s
 #typst-preview(
   "Quotes in Typst",
   "#quote(
-  attribution: [Frankling D. Roosevelt @fdr_inaugural_address]
+  attribution: [Franklin D. Roosevelt @fdr_inaugural_address]
 )[
   The only thing we have to fear is fear itself.
 ]",
@@ -122,7 +122,7 @@ Using `margin-note` you can add notes to #margin-note("Anywhere in your document
 
 #inline-note[You can also add inline notes to your document with `inline-note`]
 
-Check out their documentation for more advanced use casese.
+Check out their documentation for more advanced use cases.
 
 You might have noticed the notes listing on the first page of this document.
-This listing reminds you of the notes still present in your document. Once you remove all notes, the listing will disapear.
+This listing reminds you of the notes still present in your document. Once you remove all notes, the listing will disappear.
