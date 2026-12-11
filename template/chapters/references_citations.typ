@@ -2,7 +2,7 @@
 = References and Citations
 
 == Local Elements
-You can reference local elements like figures, code blocks, and sections using the `ref()` function. You can also use the syntax sugar `<ref>` to define and `@<ref>` to reference these elements.
+You can reference local elements like figures, code blocks, and sections using the `ref()` function. You can also use the shortcuts `<ref>` to define and `@<ref>` to reference these elements.
 
 #typst-preview(
   "Local Element References in Typst",
