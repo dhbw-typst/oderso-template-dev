@@ -1,8 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "helpers:pinGitHubActionDigests"
-  ],
+  "extends": ["helpers:pinGitHubActionDigests"],
   "customManagers": [
     {
       "customType": "regex",
@@ -12,6 +10,7 @@
         "/Dockerfile$/"
       ],
       "matchStrings": [
+        "docker run\\s+.*ghcr\\.io/(?<owner>[\\w-]*)/(?<packageName>[\\w-]*):(?<currentValue>\\d+\\.\\d+\\.\\d+)",
         "curl\\s+.*https://github\\.com/(?<owner>[\\w-]*)/(?<packageName>[\\w-]*)/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)"
       ],
       "depNameTemplate": "{{packageName}}",
@@ -22,9 +21,7 @@
     {
       "customType": "regex",
       "description": "Typst version with setup-typst action",
-      "managerFilePatterns": [
-        "/\\.github/workflows/.*\\.yml$/"
-      ],
+      "managerFilePatterns": ["/\\.github/workflows/.*\\.yml$/"],
       "matchStrings": [
         "uses: typst-community\\/setup-typst\\@[0-9a-f]{40} \\# v\\d+\\.\\d+\\.\\d+\\n\\s*with:\\n\\s*typst-version: (?<currentValue>\\d+\\.\\d+\\.\\d+)"
       ],
@@ -36,12 +33,8 @@
     {
       "customType": "regex",
       "description": "Newest supported Typst version",
-      "managerFilePatterns": [
-        "/\\.github/supported-typst-versions\\.json$/"
-      ],
-      "matchStrings": [
-        "\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\"[^,]"
-      ],
+      "managerFilePatterns": ["/\\.github/supported-typst-versions\\.json$/"],
+      "matchStrings": ["\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\"[^,]"],
       "depNameTemplate": "typst",
       "versioningTemplate": "semver",
       "datasourceTemplate": "github-releases",
