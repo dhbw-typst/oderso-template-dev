@@ -204,7 +204,7 @@ jobs:
         run: |
           typst compile documentation.typ --input version=${{ needs.prepare_release.outputs.version }}
       - name: Release dev repo
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           token: ${{ secrets.BOT_PAT }}
           files: |
@@ -213,7 +213,7 @@ jobs:
           tag_name: ${{ needs.prepare_release.outputs.version }}
           body: ${{ needs.extract_release_notes.outputs.release_notes }}
       - name: Release prod repo
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           token: ${{ secrets.BOT_PAT }}
           files: |
