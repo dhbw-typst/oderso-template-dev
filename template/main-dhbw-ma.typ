@@ -6,7 +6,7 @@
 #show: dhbw-ma-adapter.with(
   lang: "en",
 
-  // Wether to display a signature line for the statutory declaration
+  // Whether to display a signature line for the statutory declaration
   digital-submission: true,
 
   // Set to false if you also submit a printed copy of your thesis. Important for the statutory declaration
@@ -101,7 +101,7 @@
     include "misc/acknowledgments.typ"
   ),
 
-  // abstracs: usage: (language, language (displayed), content)
+  // abstracts: usage: (language, language (displayed), content)
   abstracts: (
     ("de", "Deutsch", include "misc/abstract-german.typ"),
     ("en", "English", include "misc/abstract-english.typ"),
