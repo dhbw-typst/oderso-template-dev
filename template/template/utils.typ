@@ -158,9 +158,15 @@
   // General styling
   set table(align: left, stroke: none)
   show table: set par(justify: false)
-  let col-count = if type(columns) == array { columns.len() } else if (
+  let col-count = if type(columns) == array {
+    columns.len()
+  } else if (
     type(columns) == int
-  ) { columns } else { 1 }
+  ) {
+    columns
+  } else {
+    1
+  }
   let additional-v-space = .2em
 
   // heading-content stroke
