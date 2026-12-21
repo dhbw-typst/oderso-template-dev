@@ -126,3 +126,11 @@ Check out their documentation for more advanced use casese.
 
 You might have noticed the notes listing on the first page of this document.
 This listing reminds you of the notes still present in your document. Once you remove all notes, the listing will disapear.
+
+== Template Customization
+
+To go beyond these content examples, you can compose configuration patches,
+apply section-local Typst rules, replace covers and running components, or add
+custom front/back matter without editing the template internals.
+See the #link("https://github.com/dhbw-typst/oderso-template-dev#advanced-customization")[advanced customization guide in the development repository's README]
+for the configuration contracts, extension points, and complete static examples.

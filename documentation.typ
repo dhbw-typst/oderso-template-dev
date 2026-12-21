@@ -279,8 +279,8 @@
 }
 
 #let api = collect-api("template/template/lib.typ")
-// Longer configuration contracts and compiled extension-point examples live in
-// docs/customization.typ; keep this generated document focused on the API.
+// Configuration contracts and extension-point guidance live in README.md under
+// "Advanced customization"; keep this generated document focused on the API.
 
 #let api-style = (
   dictionary(tidy.styles.default)
@@ -359,7 +359,8 @@
     *ODERSO* is an academic Typst template for DHBW Karlsruhe, with adapters
     for DHBW Mannheim and IHK. This reference is generated from the public
     template exports, function signatures, defaults, and source doc-comments.
-    Configuration contracts and advanced examples are in `docs/customization.typ`.
+    Configuration contracts and advanced examples are in the
+    #link("https://github.com/dhbw-typst/oderso-template-dev#advanced-customization")[advanced customization section of the development repository's README].
   ]
 ]
 #pagebreak()
