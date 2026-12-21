@@ -1,5 +1,5 @@
 #import "../config/lib.typ" as config
-#import "_shared.typ": _build-show-rules-entry
+#import "_shared.typ": build-show-rules-entry
 
 /// Configure the coversheet. Low-level configuration function for providing a completly custom coversheet. Use theme functions for predefined coversheets. -> dictionary
 #let coversheet(
@@ -25,7 +25,7 @@
   config.validation.validate-generator(presentation-generator)
   config.validation.validate-show(show-fun)
 
-  let show-rules-entry = _build-show-rules-entry(
+  let show-rules-entry = build-show-rules-entry(
     show-key,
     show-order,
     show-fun,

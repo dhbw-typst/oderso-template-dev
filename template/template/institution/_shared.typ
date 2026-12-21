@@ -3,7 +3,7 @@
 #import "@preview/linguify:0.5.0": linguify-raw
 #let linguify-content = config.util.linguify-content
 
-#let _require-authors(
+#let require-authors(
   metadata,
   component,
   fields: ("firstname", "lastname"),
@@ -32,12 +32,12 @@
   authors
 }
 
-#let _submission-date(metadata) = {
+#let get-submission-date(metadata) = {
   let date = metadata.at("submission-date", default: none)
   date
 }
 
-#let _signature-line(
+#let signature-line(
   digital: true,
   city: none,
   date: none,
@@ -71,7 +71,7 @@
   ))
 }
 
-#let _supervisor(value) = {
+#let supervisor(value) = {
   if type(value) != dictionary { return value }
   [#value.at("firstname", default: none) #value.at(
       "lastname",
@@ -86,7 +86,7 @@
 
 // Derive presentation from effective semantic metadata only when the cover is
 // rendered. Explicit submission-info/misc-key-value (including none/()) win.
-#let _cover-metadata(m, generator: none) = {
+#let cover-metadata(m, generator: none) = {
   if generator != none {
     let presentation = generator(m)
     assert(
@@ -139,10 +139,10 @@
     let fields = if institution == "ihk" { ("examinee-number",) } else {
       ("matriculation-number", "course")
     }
-    let authors = _require-authors(m, "Coversheet", fields: fields)
+    let authors = require-authors(m, "Coversheet", fields: fields)
     rows = (
       context linguify-content("submission-date"),
-      _submission-date(m),
+      get-submission-date(m),
       context linguify-content("processing-duration"),
       context linguify-content("weeks", args: (
         count: m.at("processing-period-weeks", default: none),
@@ -181,21 +181,23 @@
         m.at("company-department", default: none),
       )
     }
-    let supervisor = m.at("company-supervisor", default: none)
+    let company-supervisor = m.at("company-supervisor", default: none)
     if (
       (
-        type(supervisor) == dictionary
+        type(company-supervisor) == dictionary
           and (
-            supervisor.at("firstname", default: none) != none
-              or supervisor.at("lastname", default: none) != none
+            company-supervisor.at("firstname", default: none) != none
+              or company-supervisor.at("lastname", default: none) != none
           )
       )
-        or (type(supervisor) != dictionary and supervisor != none)
+        or (
+          type(company-supervisor) != dictionary and company-supervisor != none
+        )
         or institution == "ihk"
     ) {
       rows += (
         context linguify-content("supervisor-at-training-company"),
-        _supervisor(supervisor),
+        supervisor(company-supervisor),
       )
     }
     if m.at("course-director", default: none) != none {
@@ -204,7 +206,7 @@
     if institution != "ihk" {
       rows += (
         context linguify-content("supervisor-at-university"),
-        _supervisor(m.at("university-supervisor", default: none)),
+        supervisor(m.at("university-supervisor", default: none)),
       )
     }
   }

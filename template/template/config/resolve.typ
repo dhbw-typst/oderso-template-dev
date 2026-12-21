@@ -1,16 +1,16 @@
 // Small internal resolver. Structural containers do not imply rendered content.
 #import "util.typ": get-config, merge-config
 #import "validation.typ" as validation
-#import "../component/_shared.typ": _normalize-margin
-#import "../feature/drafting.typ": _notes
-#import "../feature/print.typ": _output-policy, _print-margin
+#import "../component/_shared.typ": normalize-margin
+#import "../feature/drafting.typ": notes
+#import "../feature/print.typ": output-policy, print-margin
 
-#let _enabled(value) = (
+#let enabled(value) = (
   value.at("enable", default: true)
     and value.at("generator", default: none) != none
 )
 
-#let _validate-rules(rules) = {
+#let validate-rules(rules) = {
   assert(
     type(rules) == dictionary,
     message: "`show-rules` must be a keyed dictionary",
@@ -36,7 +36,7 @@
   }
 }
 
-#let _validate-component(value, name) = {
+#let validate-component(value, name) = {
   assert(type(value) == dictionary, message: name + " must be a dictionary")
   validation.validate-enable(value.at("enable", default: true))
   validation.validate-generator(value.at("generator", default: none))
@@ -46,17 +46,17 @@
   if "show-total-pages" in value {
     validation.validate-enable(value.show-total-pages)
   }
-  _validate-rules(value.at("show-rules", default: (:)))
+  validate-rules(value.at("show-rules", default: (:)))
 }
 
-#let _resolve-section(cfg, name) = {
+#let resolve-section(cfg, name) = {
   let local = get-config("component." + name, (:), cfg)
   assert(
     type(local) == dictionary,
     message: "Section " + name + " must be a dictionary",
   )
   let spec = (name: name, show-rules: local.at("show-rules", default: (:)))
-  _validate-rules(spec.show-rules)
+  validate-rules(spec.show-rules)
   for key in ("header", "footer", "page") {
     let shared = get-config("component." + key, (:), cfg)
     let patch = local.at(key, default: (:))
@@ -67,28 +67,28 @@
     // Normalize each scope before merging: no shorthand can overwrite sides
     // that were not explicitly supplied in that scope.
     if key == "page" {
-      if "margin" in shared { shared.margin = _normalize-margin(shared.margin) }
-      if "margin" in patch { patch.margin = _normalize-margin(patch.margin) }
+      if "margin" in shared { shared.margin = normalize-margin(shared.margin) }
+      if "margin" in patch { patch.margin = normalize-margin(patch.margin) }
     }
     spec.insert(key, merge-config(shared, patch))
   }
-  _validate-component(spec.header, name + ".header")
-  _validate-component(spec.footer, name + ".footer")
+  validate-component(spec.header, name + ".header")
+  validate-component(spec.footer, name + ".footer")
   spec.page = merge-config((numbering: none), spec.page)
   // Preserve underlying configuration; print transforms only this derived view.
   spec.insert("base-page", spec.page)
   if cfg.resolved-output.print {
     let margin = spec.page.at("margin", default: (rest: 2.5cm))
-    spec.page.insert("margin", _print-margin(
-      _normalize-margin(margin),
+    spec.page.insert("margin", print-margin(
+      normalize-margin(margin),
       cfg.resolved-output,
     ))
   }
   validation.validate-numbering(spec.page.numbering)
-  let top = if _enabled(spec.header) {
+  let top = if enabled(spec.header) {
     spec.header.at("height", default: 0pt)
   } else { 0pt }
-  let bottom = if _enabled(spec.footer) {
+  let bottom = if enabled(spec.footer) {
     spec.footer.at("height", default: 0pt)
   } else { 0pt }
   if "margin" in spec.page or top != 0pt or bottom != 0pt {
@@ -106,11 +106,11 @@
   spec
 }
 
-#let _resolve(..layers) = {
+#let resolve(..layers) = {
   let cfg = (
     general: (metadata: (:), typography: (:), layout: (:)),
     component: (appendix: (entries: ())),
-    front-back-matter: (:),
+    frontbackmatter: (:),
     feature: (:),
   )
   for layer in layers.pos() {
@@ -120,7 +120,7 @@
     )
     cfg = merge-config(cfg, layer)
   }
-  for key in ("general", "component", "front-back-matter", "feature") {
+  for key in ("general", "component", "frontbackmatter", "feature") {
     assert(
       type(cfg.at(key)) == dictionary,
       message: key + " must be a dictionary",
@@ -155,10 +155,10 @@
       and drafting.at("notes-listing", default: false)
       and notes-position != none
   ) {
-    let defaults = (enable: true, position: notes-position, generator: _notes)
-    cfg.front-back-matter.insert("drafting-notes", merge-config(
+    let defaults = (enable: true, position: notes-position, generator: notes)
+    cfg.frontbackmatter.insert("drafting-notes", merge-config(
       defaults,
-      cfg.front-back-matter.at("drafting-notes", default: (:)),
+      cfg.frontbackmatter.at("drafting-notes", default: (:)),
     ))
   }
   let printing = cfg.feature.at("print", default: (:))
@@ -171,7 +171,7 @@
     printing.at("recto-chapters", default: auto) in (auto, true, false),
     message: "`recto-chapters` must be auto or boolean",
   )
-  cfg.insert("resolved-output", _output-policy(cfg))
+  cfg.insert("resolved-output", output-policy(cfg))
   let layout = cfg.general.layout
   if "pagebreak-heading" in layout {
     assert(
@@ -196,8 +196,8 @@
   for (_, typography) in cfg.general.typography {
     validation.validate-typography(typography)
   }
-  _validate-rules(cfg.component.at("show-rules", default: (:)))
-  _validate-component(
+  validate-rules(cfg.component.at("show-rules", default: (:)))
+  validate-component(
     cfg.component.at("coversheet", default: (:)),
     "coversheet",
   )
@@ -206,8 +206,8 @@
     none,
     cfg,
   ))
-  for (name, entry) in cfg.front-back-matter {
-    _validate-component(entry, "Matter entry " + name)
+  for (name, entry) in cfg.frontbackmatter {
+    validate-component(entry, "Matter entry " + name)
     if "position" in entry { validation.validate-position(entry.position) }
     for key in ("entries", "authors") {
       if key in entry {
@@ -238,10 +238,10 @@
       message: "Appendix reference must be a string or none",
     )
   }
-  _validate-component(appendix.at("toc", default: (:)), "appendix.toc")
+  validate-component(appendix.at("toc", default: (:)), "appendix.toc")
   let sections = (:)
   for name in ("frontmatter", "body", "backmatter", "appendix") {
-    sections.insert(name, _resolve-section(cfg, name))
+    sections.insert(name, resolve-section(cfg, name))
   }
   cfg.insert("resolved-sections", sections)
   cfg

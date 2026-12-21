@@ -2,7 +2,7 @@
 // DHBW Mannheim-specific frontbackmatter configuration functions.
 // Accessible as institution.dhbw-ma.frontbackmatter.* from lib.typ.
 #import "../../config/lib.typ" as config
-#import "../../frontbackmatter/_rules.typ": _local-rules
+#import "../../frontbackmatter/_rules.typ": local-rules
 
 /// Configure the AI declaration form section for DHBW Mannheim theses.
 /// The section is rendered only when `authors` is non-empty. -> dictionary
@@ -67,7 +67,7 @@
     }
   }
   return (
-    front-back-matter: (
+    frontbackmatter: (
       ai-declaration-form: config.util.get-dict-without-default((
         enable: enable,
         module-name: module-name,
@@ -78,7 +78,7 @@
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }

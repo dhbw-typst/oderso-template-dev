@@ -1,5 +1,5 @@
 #import "../config/lib.typ" as config
-#import "_rules.typ": _local-rules
+#import "_rules.typ": local-rules
 
 /// Configure arbitrary keyed matter through the shared renderer. Negative
 /// positions render before the body; ties retain insertion order. Generators
@@ -27,13 +27,13 @@
   config.validation.validate-position(position)
   config.validation.validate-generator(generator-function)
   (
-    front-back-matter: (
+    frontbackmatter: (
       (key): config.util.get-dict-without-default((
         enable: enable,
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(
+        + local-rules(
           show-key: show-key,
           show-order: show-order,
           show-fun: show-fun,
@@ -69,7 +69,7 @@
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
   return (
-    front-back-matter: (
+    frontbackmatter: (
       abbreviations: config.util.get-dict-without-default((
         enable: enable,
         entries: abbreviations,
@@ -77,7 +77,7 @@
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }
@@ -109,7 +109,7 @@
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
   return (
-    front-back-matter: (
+    frontbackmatter: (
       glossary: config.util.get-dict-without-default((
         enable: enable,
         entries: glossary,
@@ -117,7 +117,7 @@
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }
@@ -139,14 +139,14 @@
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
   return (
-    front-back-matter: (
+    frontbackmatter: (
       acknowledgements: config.util.get-dict-without-default((
         enable: enable,
         text: text,
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }
@@ -215,14 +215,14 @@
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
   return (
-    front-back-matter: (
+    frontbackmatter: (
       abstracts: config.util.get-dict-without-default((
         enable: enable,
         entries: abstracts,
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }
@@ -244,14 +244,14 @@
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
   return (
-    front-back-matter: (
+    frontbackmatter: (
       bibliography: config.util.get-dict-without-default((
         enable: enable,
         library: library,
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }
@@ -298,7 +298,7 @@
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
   return (
-    front-back-matter: (
+    frontbackmatter: (
       listings: config.util.get-dict-without-default((
         enable: enable,
         figure-listing: figure-listing,
@@ -307,7 +307,7 @@
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }
@@ -327,13 +327,13 @@
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
   return (
-    front-back-matter: (
+    frontbackmatter: (
       toc: config.util.get-dict-without-default((
         enable: enable,
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }

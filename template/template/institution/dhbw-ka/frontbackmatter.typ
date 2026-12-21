@@ -2,7 +2,7 @@
 // DHBW Karlsruhe-specific frontbackmatter configuration functions.
 // Accessible as institution.dhbw-ka.frontbackmatter.* from lib.typ.
 #import "../../config/lib.typ" as config
-#import "../../frontbackmatter/_rules.typ": _local-rules
+#import "../../frontbackmatter/_rules.typ": local-rules
 
 /// Configure the AI acknowledgement section for DHBW Karlsruhe theses.
 /// The section is rendered only when `entries` is non-empty. -> dictionary
@@ -47,14 +47,14 @@
     }
   }
   return (
-    front-back-matter: (
+    frontbackmatter: (
       ai-acknowledgement: config.util.get-dict-without-default((
         enable: enable,
         entries: entries,
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }

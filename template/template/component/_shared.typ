@@ -2,7 +2,7 @@
 // Private component producer helpers; public functions live in their scopes.
 #import "../config/lib.typ" as config
 
-#let _validate-margin(margin) = {
+#let validate-margin(margin) = {
   if margin == config.util.default-value { return }
   assert(
     margin != auto,
@@ -44,8 +44,8 @@
 
 // Expand only explicitly provided shorthand. Precedence: side > x/y > rest.
 // Missing sides remain missing until the final section resolution.
-#let _normalize-margin(margin) = {
-  _validate-margin(margin)
+#let normalize-margin(margin) = {
+  validate-margin(margin)
   if type(margin) != dictionary {
     return (top: margin, bottom: margin, left: margin, right: margin)
   }
@@ -66,7 +66,7 @@
 
 /// Build a keyed patch. Omitted fields inherit, `show-fun: none` clears the
 /// callback, and `show-enable: false` disables it without clearing it.
-#let _make-show-rule-entry(
+#let make-show-rule-entry(
   key,
   show-fun,
   order: config.util.default-value,
@@ -88,7 +88,7 @@
   )
 }
 
-#let _build-show-rules-entry(
+#let build-show-rules-entry(
   show-key,
   show-order,
   show-fun,
@@ -103,7 +103,7 @@
     )
     return (:)
   }
-  _make-show-rule-entry(
+  make-show-rule-entry(
     show-key,
     show-fun,
     order: show-order,
@@ -141,7 +141,7 @@
     config.validation.validate-enable(enable)
     config.validation.validate-generator(generator-function)
     config.validation.validate-relative(height, "height")
-    let rules = _build-show-rules-entry(
+    let rules = build-show-rules-entry(
       show-key,
       show-order,
       show-fun,
@@ -160,7 +160,7 @@
   }
 }
 
-/// Produce appendix TOC patches. Omission inherits the preset; none clears its
+/// Produce TOC patches. Omission inherits the preset; none clears its
 /// generator (no automatic fallback after explicit suppression).
 #let make-toc(scope) = {
   (
@@ -179,7 +179,7 @@
   ) => {
     config.validation.validate-enable(enable)
     config.validation.validate-generator(generator-function)
-    let rules = _build-show-rules-entry(
+    let rules = build-show-rules-entry(
       show-key,
       show-order,
       show-fun,
@@ -208,7 +208,7 @@
   ) => {
     config.validation.validate-numbering(numbering)
     if margin != config.util.default-value {
-      margin = _normalize-margin(margin)
+      margin = normalize-margin(margin)
     }
     make-component-config(scope, "page", config.util.get-dict-without-default((
       numbering: numbering,
@@ -242,7 +242,7 @@
     config.validation.validate-enable(show-total-pages)
     config.validation.validate-generator(generator-function)
     config.validation.validate-relative(height, "height")
-    let rules = _build-show-rules-entry(
+    let rules = build-show-rules-entry(
       show-key,
       show-order,
       show-fun,
@@ -275,7 +275,7 @@
     /// Disable an inherited rule without losing its callback. -> bool
     show-enable: config.util.default-value,
   ) => {
-    let rules = _build-show-rules-entry(
+    let rules = build-show-rules-entry(
       show-key,
       show-order,
       show-fun,

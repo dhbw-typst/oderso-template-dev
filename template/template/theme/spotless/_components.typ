@@ -2,7 +2,7 @@
 #let linguify-content = config.util.linguify-content
 #import "../../component/lib.typ" as component
 #import "@preview/hydra:0.6.3": anchor, hydra
-#import "../../institution/_shared.typ": _cover-metadata, _require-authors
+#import "../../institution/_shared.typ": cover-metadata, require-authors
 /// Configure the theme _spotless_.
 ///
 /// Sets defaults for:
@@ -13,10 +13,10 @@
 /// All section defaults can be overridden by passing further config
 /// dictionaries after `theme.spotless()` in the `project` call.
 /// -> dictionary
-#let _coversheet() = {
+#let coversheet() = {
   return component.coversheet(generator-function: config => {
-    let authors = _require-authors(config.general.metadata, "Coversheet")
-    let presentation = _cover-metadata(
+    let authors = require-authors(config.general.metadata, "Coversheet")
+    let presentation = cover-metadata(
       config.general.metadata,
       generator: config.component.coversheet.at(
         "presentation-generator",
@@ -47,7 +47,8 @@
         #smallcaps(text(
           1.25em,
           weight: "semibold",
-        )[#config.general.metadata.at("thesis-type", default: none)])
+          config.general.metadata.at("thesis-type", default: none),
+        ))
 
         #presentation.submission-info
 
@@ -73,7 +74,7 @@
       }),
     )
 
-    let clause = config.front-back-matter.at(
+    let clause = config.frontbackmatter.at(
       "confidentiality-clause",
       default: (:),
     )
@@ -83,7 +84,7 @@
         and type(clause.at("position", default: none)) == int
     )
     if confidentiality-enabled {
-      place(top + center, dy: 5cm, link(<_confidentiality-clause>)[
+      place(top + center, dy: 5cm, link(<confidentiality-clause>)[
         #text(
           size: 12pt,
           weight: "bold",
@@ -95,7 +96,7 @@
   })
 }
 
-#let _body-header() = {
+#let body-header() = {
   return component.body.header(
     generator-function: (config, _) => context {
       anchor()
@@ -113,7 +114,7 @@
   )
 }
 
-#let _page-number(cfg, total) = context {
+#let page-number(cfg, total) = context {
   let section = cfg.resolved-section
   let fmt = section.page.numbering
   if fmt != none {
@@ -136,4 +137,4 @@
 }
 
 // Shared theme numbering supports footer hooks and explicit suppression.
-#let _shared-footer() = component.footer(generator-function: _page-number)
+#let shared-footer() = component.footer(generator-function: page-number)

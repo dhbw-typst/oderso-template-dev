@@ -36,7 +36,7 @@
   )
 }
 
-#let _output-policy(cfg) = {
+#let output-policy(cfg) = {
   let settings = cfg.feature.at("print", default: (:))
   let enabled = "print" in cfg.feature and settings.at("enable", default: true)
   let duplex = enabled and settings.at("two-sided", default: true)
@@ -61,7 +61,7 @@
   )
 }
 
-#let _print-margin(margin, output) = {
+#let print-margin(margin, output) = {
   if not output.print { return margin }
   if output.two-sided {
     if "left" in margin { margin.insert("inside", margin.remove("left")) }

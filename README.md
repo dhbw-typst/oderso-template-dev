@@ -316,7 +316,7 @@ changing theme or submission semantics.
   odd pages. Explicit `general.layout` chapter policies (`false`, `"even"`, or `"odd"`)
   remain authoritative; `recto-chapters: false` keeps ordinary breaks.
 - Section alignment happens before counter reset, preserving displayed body page 1.
-  Physical parity includes cover/front-matter pages; blank parity pages may carry
+  Physical parity includes cover/frontmatter pages; blank parity pages may carry
   preceding running components. Spotless swaps header arrangement and places footer numbers outside.
 - Print cover margins derive from shared layout, or 2.5cm when absent; local cover
   page rules retain control. Screen covers keep independent geometry.

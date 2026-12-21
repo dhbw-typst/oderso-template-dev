@@ -1,7 +1,7 @@
 // LTeX: enabled=false
 
 #import "@preview/linguify:0.5.0": linguify, linguify-raw
-#import "../_shared.typ": _require-authors, _signature-line, _submission-date
+#import "../_shared.typ": get-submission-date, require-authors, signature-line
 #import "../../config/lib.typ" as config
 #let merge-config = config.util.merge-config
 #let merge-configs = config.util.merge-configs
@@ -10,11 +10,11 @@
 #import "../../util.typ": styled-table
 #let linguify-content = config.util.linguify-content
 #import "../../general/lib.typ" as general
-#let _general-metadata = general.metadata
+#let general-metadata = general.metadata
 
 /// Default DHBW Karlsruhe config: sets position/enable defaults
 /// and DHBW-KA-specific defaults for the front/back matter sections.
-#let _dhbw-ka-defaults() = {
+#let dhbw-ka-defaults() = {
   merge-configs(
     (:),
     fbm.statutory-declaration(
@@ -87,9 +87,9 @@
   // ----------------------------------
   // Build config
   // ----------------------------------
-  let cfg = _dhbw-ka-defaults()
+  let cfg = dhbw-ka-defaults()
 
-  cfg = merge-config(cfg, _general-metadata(
+  cfg = merge-config(cfg, general-metadata(
     lang: lang,
     title-long: title-long,
     title-short: title-short,
@@ -116,11 +116,11 @@
   // Statutory declaration generator
   let statutory-declaration-generator(config) = {
     let metadata = config.general.metadata
-    let authors = _require-authors(metadata, "Statutory declaration")
-    let submission-date = _submission-date(metadata)
-    let sd-cfg = config.front-back-matter.statutory-declaration
+    let authors = require-authors(metadata, "Statutory declaration")
+    let submission-date = get-submission-date(metadata)
+    let sd-cfg = config.frontbackmatter.statutory-declaration
     let ai-entries = config
-      .front-back-matter
+      .frontbackmatter
       .ai-acknowledgement
       .at("entries", default: ())
       .filter(ack => ack.tool != none and ack.usage != none)
@@ -159,7 +159,7 @@
     set grid.cell(align: left, inset: (x: 1em, y: 0.3em))
 
     for a in authors {
-      _signature-line(
+      signature-line(
         author: a,
         date: submission-date,
         digital: sd-cfg.digital-submission,
@@ -171,7 +171,7 @@
   // Confidentiality clause generator
   let confidentiality-clause-generator(config) = {
     pagebreak()
-    [#[] <_confidentiality-clause>]
+    [#[] <confidentiality-clause>]
     align(center, context heading(
       linguify-content("confidentiality-agreement"),
       level: 1,
@@ -183,7 +183,7 @@
   // AI acknowledgement generator
   let ai-acknowledgement-generator(config) = {
     let ai-entries = config
-      .front-back-matter
+      .frontbackmatter
       .ai-acknowledgement
       .at("entries", default: ())
       .filter(ack => ack.tool != none and ack.usage != none)

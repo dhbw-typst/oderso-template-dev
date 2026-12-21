@@ -57,13 +57,13 @@
   ),
   frontbackmatter.abstracts(show-key: "local", show-enable: false),
   frontbackmatter.bibliography(position: 0, generator-function: cfg => [
-    #heading(numbering: none)[First back-matter entry]
-    Zero is a back-matter position. Its numbering restarts alphabetically.
+    #heading(numbering: none)[First backmatter entry]
+    Zero is a backmatter position. Its numbering restarts alphabetically.
   ]),
   frontbackmatter.glossary(
     position: 10,
     generator-function: cfg => [
-      #heading(numbering: none)[Second back-matter entry]
+      #heading(numbering: none)[Second backmatter entry]
       A replacement local rule makes this entry purple.
     ],
     show-key: "local",
@@ -96,7 +96,7 @@
   component.appendix.toc(generator-function: cfg => {
     outline(
       title: [Appendices],
-      target: selector(heading).after(<_appendix-start>),
+      target: selector(heading).after(<appendix-start>),
     )
   }),
   component.appendix.show-rules(show-key: "structure", show-fun: it => {

@@ -1,7 +1,7 @@
 #import "../config/lib.typ" as config
 #import "@preview/codly:2.0.0" as package
 
-#let _codly-setters = {
+#let codly-setters = {
   let exports = dictionary(package)
   let setters = (block: package.set_)
   for name in exports.keys() {
@@ -27,7 +27,7 @@
   assert(options.pos().len() == 0, message: "Codly options must be named")
   for (name, value) in options.named().pairs() {
     assert(
-      name == "theme" or name in _codly-setters,
+      name == "theme" or name in codly-setters,
       message: "Unknown Codly component `" + name + "`",
     )
     assert(
@@ -49,12 +49,12 @@
   )
 }
 
-#let _codly-layer(rule, body) = {
+#let codly-layer(rule, body) = {
   show: rule
   body
 }
 
-#let _codly-convert(body) = {
+#let codly-convert(body) = {
   show raw.where(block: true): package.new
   body
 }
@@ -62,15 +62,15 @@
 // Wraps the rendered document in scoped Codly rules. Keeping these rules in
 // content scopes (rather than in a document show callback) is required by
 // Codly 2's Elembic-based set rules.
-#let _codly-scope(body, options, enabled) = {
+#let codly-scope(body, options, enabled) = {
   if not enabled { return body }
-  let result = _codly-convert(body)
+  let result = codly-convert(body)
   if "theme" in options {
-    result = _codly-layer(package.theme(options.theme), result)
+    result = codly-layer(package.theme(options.theme), result)
   }
   for (name, values) in options.pairs() {
     if name != "theme" {
-      result = _codly-layer(_codly-setters.at(name)(..values), result)
+      result = codly-layer(codly-setters.at(name)(..values), result)
     }
   }
   result

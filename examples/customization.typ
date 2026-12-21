@@ -76,7 +76,7 @@
     outline(
       title: [Custom contents],
       depth: 2,
-      target: selector(heading).before(<_appendix-start>),
+      target: selector(heading).before(<appendix-start>),
     )
   }),
   frontbackmatter.entry(

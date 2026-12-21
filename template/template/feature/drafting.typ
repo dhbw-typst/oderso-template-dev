@@ -39,7 +39,7 @@
   )
 }
 
-#let _notes(cfg) = context {
+#let notes(cfg) = context {
   if query(selector(<margin-note>).or(<inline-note>)).len() > 0 {
     set heading(numbering: none, outlined: false)
     note-outline(title: context config.util.linguify-content("list-of-notes"))

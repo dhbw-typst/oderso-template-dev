@@ -1,6 +1,6 @@
 // LTeX: enabled=false
 
-#import "../_shared.typ": _require-authors, _signature-line, _submission-date
+#import "../_shared.typ": get-submission-date, require-authors, signature-line
 #import "../../config/lib.typ" as config
 #let merge-config = config.util.merge-config
 #let merge-configs = config.util.merge-configs
@@ -8,11 +8,11 @@
 #import "@preview/linguify:0.5.0": linguify
 #let linguify-content = config.util.linguify-content
 #import "../../general/lib.typ" as general
-#let _general-metadata = general.metadata
+#let general-metadata = general.metadata
 
 /// Default IHK config: sets position/enable defaults and IHK
 /// signature defaults for the front/back matter sections.
-#let _ihk-defaults() = {
+#let ihk-defaults() = {
   merge-configs(
     (:),
     fbm.statutory-declaration(
@@ -73,9 +73,9 @@
   // ----------------------------------
   // Build config
   // ----------------------------------
-  let cfg = _ihk-defaults()
+  let cfg = ihk-defaults()
 
-  cfg = merge-config(cfg, _general-metadata(
+  cfg = merge-config(cfg, general-metadata(
     lang: lang,
     title-long: title-long,
     title-short: title-short,
@@ -100,12 +100,12 @@
 
   // Statutory declaration generator
   let statutory-declaration-generator(config) = {
-    let authors = _require-authors(
+    let authors = require-authors(
       config.general.metadata,
       "Statutory declaration",
     )
-    let submission-date = _submission-date(config.general.metadata)
-    let sd-cfg = config.front-back-matter.statutory-declaration
+    let submission-date = get-submission-date(config.general.metadata)
+    let sd-cfg = config.frontbackmatter.statutory-declaration
     pagebreak(weak: true)
     align(center, context heading(
       linguify-content("statutory-declaration"),
@@ -119,7 +119,7 @@
     set grid.cell(align: left, inset: (x: 1em, y: 0.3em))
 
     for a in authors {
-      _signature-line(
+      signature-line(
         author: a,
         date: submission-date,
         digital: sd-cfg.digital-submission,
@@ -131,7 +131,7 @@
   // Confidentiality clause generator
   let confidentiality-clause-generator(config) = {
     pagebreak(weak: true)
-    [#[] <_confidentiality-clause>]
+    [#[] <confidentiality-clause>]
     align(center, context heading(
       linguify-content("confidentiality-agreement"),
       level: 1,

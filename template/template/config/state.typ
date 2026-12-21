@@ -1,12 +1,12 @@
-#let _config = state("oderso-config", (:))
+#let config-state = state("oderso-config", (:))
 
 #let config() = context {
-  return _config.at(here())
+  return config-state.at(here())
 }
 
 /// Internal state to track whether we are currently rendering an outline.
 /// -> state
-#let _in-outline = state("in-outline", false)
+#let in-outline-state = state("in-outline", false)
 #let in-outline = context {
-  return _in-outline.at(here())
+  return in-outline-state.at(here())
 }

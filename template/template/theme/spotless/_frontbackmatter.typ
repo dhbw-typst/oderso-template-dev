@@ -4,8 +4,8 @@
 /// Default generator for the acknowledgements section. Renders a centered
 /// acknowledgements page with the configured text, or `none` if no text was
 /// provided. -> content | none
-#let _acknowledgements(config) = {
-  let ack = config.front-back-matter.acknowledgements
+#let acknowledgements(config) = {
+  let ack = config.frontbackmatter.acknowledgements
   if ack.at("text", default: none) == none {
     return none
   }
@@ -21,8 +21,8 @@
 
 /// Default generator for the abstracts section. Renders one centered page
 /// per abstract entry, or `none` if no entries were configured. -> content | none
-#let _abstracts(config) = {
-  let entries = config.front-back-matter.abstracts.at("entries", default: ())
+#let abstracts(config) = {
+  let entries = config.frontbackmatter.abstracts.at("entries", default: ())
   if entries.len() == 0 {
     return none
   }
@@ -46,7 +46,7 @@
 
 /// Default generator for the table of contents section. Renders an outline of
 /// all headings placed before the appendix. -> content
-#let _toc(config) = {
+#let toc(config) = {
   // show level 1 headings in outline in a fancier way
   show outline.entry.where(level: 1): strong
   set par(leading: 0.65em)
@@ -55,27 +55,27 @@
       title: linguify-content("table-of-contents"),
       depth: 3,
       indent: auto,
-      target: selector(heading).before(<_appendix-start>),
+      target: selector(heading).before(<appendix-start>),
     )
   }
 }
 
 // Appendix TOC is a preset generator, so explicit none genuinely suppresses it.
-#let _appendix-toc(config) = {
+#let appendix-toc(config) = {
   context heading(linguify-content("list-of-appendices"), numbering: none)
   outline(
     depth: 1,
     indent: auto,
     title: none,
-    target: selector(heading).after(<_appendix-start>),
+    target: selector(heading).after(<appendix-start>),
   )
 }
 
 /// Default generator for the bibliography section. Renders the configured
 /// `library` content (typically produced via `bibliography("refs.bib")`), or
 /// `none` if no library was provided. -> content | none
-#let _bibliography(config) = {
-  let library = config.front-back-matter.bibliography.at(
+#let bibliography(config) = {
+  let library = config.frontbackmatter.bibliography.at(
     "library",
     default: none,
   )
@@ -83,7 +83,7 @@
     return none
   }
   context {
-    set bibliography(title: linguify-content("bibliography"))
+    set std.bibliography(title: linguify-content("bibliography"))
     library
   }
 }
@@ -91,8 +91,8 @@
 /// Default generator for the glossary section. Renders the glossary heading
 /// followed by `print-glossary` output, or `none` if no entries were
 /// configured. -> content | none
-#let _glossary(config) = {
-  let gloss = config.front-back-matter.glossary
+#let glossary(config) = {
+  let gloss = config.frontbackmatter.glossary
   let entries = gloss.at("entries", default: ())
   if entries.len() == 0 {
     return none
@@ -104,8 +104,8 @@
 /// Default generator for the abbreviations section. Renders the abbreviations
 /// heading followed by `print-glossary` output, or `none` if no entries were
 /// configured. -> content | none
-#let _abbreviations(config) = {
-  let abbr = config.front-back-matter.abbreviations
+#let abbreviations(config) = {
+  let abbr = config.frontbackmatter.abbreviations
   let entries = abbr.at("entries", default: ())
   if entries.len() == 0 {
     return none
@@ -118,8 +118,8 @@
 /// figures, tables and code blocks appearing before the appendix, subject to
 /// the corresponding enable flags. Uses `context` because the presence of
 /// each listing depends on document queries resolved during layout. -> content
-#let _listings(config) = {
-  let listings = config.front-back-matter.listings
+#let listings(config) = {
+  let listings = config.frontbackmatter.listings
   if not (
     listings.at("figure-listing", default: false)
       or listings.at("table-listing", default: false)
@@ -128,7 +128,7 @@
     return none
   }
   context {
-    let listings = config.front-back-matter.listings
+    let listings = config.frontbackmatter.listings
 
     // list of figures
     if (
@@ -138,7 +138,7 @@
       pagebreak(weak: true)
       context heading(linguify-content("list-of-figures"))
       outline(
-        target: figure.where(kind: image).before(<_appendix-start>),
+        target: figure.where(kind: image).before(<appendix-start>),
         title: none,
       )
     }
@@ -151,7 +151,7 @@
       pagebreak(weak: true)
       context heading(linguify-content("list-of-tables"))
       outline(
-        target: figure.where(kind: table).before(<_appendix-start>),
+        target: figure.where(kind: table).before(<appendix-start>),
         title: none,
       )
     }
@@ -164,7 +164,7 @@
       pagebreak(weak: true)
       context heading(linguify-content("list-of-code"))
       outline(
-        target: figure.where(kind: raw).before(<_appendix-start>),
+        target: figure.where(kind: raw).before(<appendix-start>),
         title: none,
       )
     }

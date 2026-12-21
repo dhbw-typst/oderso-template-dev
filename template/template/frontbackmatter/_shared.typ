@@ -1,5 +1,5 @@
 #import "../config/lib.typ" as config
-#import "_rules.typ": _local-rules
+#import "_rules.typ": local-rules
 // Common matter settings; institutions supply defaults and compliant generators.
 
 /// Configure the statutory declaration section (shared across all adapters). -> dictionary
@@ -48,7 +48,7 @@
       + str(type(signature-city)),
   )
   return (
-    front-back-matter: (
+    frontbackmatter: (
       statutory-declaration: config.util.get-dict-without-default((
         enable: enable,
         digital-submission: digital-submission,
@@ -57,7 +57,7 @@
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }
@@ -77,13 +77,13 @@
   config.validation.validate-position(position)
   config.validation.validate-generator(generator-function)
   return (
-    front-back-matter: (
+    frontbackmatter: (
       confidentiality-clause: config.util.get-dict-without-default((
         enable: enable,
         position: position,
         generator: generator-function,
       ))
-        + _local-rules(..rules),
+        + local-rules(..rules),
     ),
   )
 }

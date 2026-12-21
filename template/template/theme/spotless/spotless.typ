@@ -4,10 +4,10 @@
 #import "../../component/lib.typ" as component
 #import "../../feature/lib.typ" as feature
 #import "../shared.typ" as shared
-#import "_components.typ": _body-header, _coversheet, _shared-footer
+#import "_components.typ": body-header, coversheet, shared-footer
 #import "_frontbackmatter.typ": (
-  _abbreviations, _abstracts, _acknowledgements, _appendix-toc, _bibliography,
-  _glossary, _listings, _toc,
+  abbreviations, abstracts, acknowledgements, appendix-toc, bibliography,
+  glossary, listings, toc,
 )
 
 /// Spotless academic visual preset. Later configuration patches override every
@@ -43,10 +43,10 @@
     component.body.page(numbering: "1"),
     component.appendix.page(numbering: "A"),
     component.appendix.footer(enable: false),
-    component.appendix.toc(generator-function: _appendix-toc),
-    _coversheet(),
-    _body-header(),
-    _shared-footer(),
+    component.appendix.toc(generator-function: appendix-toc),
+    coversheet(),
+    body-header(),
+    shared-footer(),
     general.layout(
       pagebreak-heading: true,
       paper: "a4",
@@ -62,13 +62,13 @@
       numbering: "1.",
     ),
     feature.drafting(notes-listing: true),
-    fbm.acknowledgements(generator-function: _acknowledgements, position: -80),
-    fbm.abstracts(generator-function: _abstracts, position: -70),
-    fbm.toc(generator-function: _toc, position: -60),
-    fbm.glossary(generator-function: _glossary, position: 10),
-    fbm.abbreviations(generator-function: _abbreviations, position: 20),
-    fbm.bibliography(generator-function: _bibliography, position: 30),
-    fbm.figure-listings(generator-function: _listings, position: 40),
+    fbm.acknowledgements(generator-function: acknowledgements, position: -80),
+    fbm.abstracts(generator-function: abstracts, position: -70),
+    fbm.toc(generator-function: toc, position: -60),
+    fbm.glossary(generator-function: glossary, position: 10),
+    fbm.abbreviations(generator-function: abbreviations, position: 20),
+    fbm.bibliography(generator-function: bibliography, position: 30),
+    fbm.figure-listings(generator-function: listings, position: 40),
     shared.ieee-equations(),
     shared.inline-code(),
     shared.table-conventions(),
