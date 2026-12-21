@@ -172,7 +172,7 @@
 
   {
     set text(size: font-size-small)
-    let lineSpacing = 0.3cm
+    let line-spacing = 0.3cm
 
     grid(
       columns: (60%, 40%),
@@ -184,14 +184,14 @@
       grid.cell(stroke: (top: 1pt))[#context linguify-content(
         "ai-dec-matriculation-number",
       )],
-      grid.cell(inset: lineSpacing, colspan: 2)[],
+      grid.cell(inset: line-spacing, colspan: 2)[],
       text(size: font-size-normal)[#field-address],
       text(size: font-size-normal)[#field-course],
       grid.cell(stroke: (top: 1pt))[#context linguify-content(
         "ai-dec-address",
       )],
       grid.cell(stroke: (top: 1pt))[#context linguify-content("ai-dec-course")],
-      grid.cell(inset: lineSpacing, colspan: 2)[],
+      grid.cell(inset: line-spacing, colspan: 2)[],
       text(size: font-size-normal)[#field-email],
       text(size: font-size-normal)[#field-mobile-number],
       grid.cell(stroke: (top: 1pt))[#context linguify-content("ai-dec-mail")],
