@@ -1,0 +1,41 @@
+// LTeX: enabled=false
+// DHBW Karlsruhe-specific frontbackmatter configuration functions.
+// Accessible as institution.dhbw-ka.frontbackmatter.* from lib.typ.
+#import "../../config/lib.typ" as config
+#import "../../frontbackmatter/_rules.typ": local-rules
+
+/// Configure the AI acknowledgement section for DHBW Karlsruhe theses.
+/// The section is rendered only when `entries` is non-empty. -> dictionary
+#let ai-declaration(
+  /// Disable the section while preserving its entries and generator. -> bool
+  enable: config.util.default-value,
+  /// Where and when the AI acknowledgement should be displayed. Negative = frontmatter, zero or positive = backmatter. The value determines render order within its section. -> int
+  position: config.util.default-value,
+  /// List of AI tool entries. Each entry must have `tool` (str) and `usage`
+  /// (content). Empty array disables the section. -> array
+  entries: config.util.default-value,
+  /// A function receiving a single positional argument `config` holding the configuration dictionary and returning the AI acknowledgement section `content` (or `none` to skip). -> function
+  generator-function: config.util.default-value,
+  /// Named local hooks: show-key, show-order, show-fun, show-enable. -> arguments
+  ..rules,
+) = {
+  config.validation.validate-enable(enable)
+  config.validation.validate-position(position)
+  config.validation.validate-generator(generator-function)
+  config.validation.validate-entries(
+    entries,
+    "entries",
+    required-keys: ("tool", "usage"),
+  )
+  return (
+    frontbackmatter: (
+      ai-acknowledgement: config.util.get-dict-without-default((
+        enable: enable,
+        entries: entries,
+        position: position,
+        generator: generator-function,
+      ))
+        + local-rules(..rules),
+    ),
+  )
+}

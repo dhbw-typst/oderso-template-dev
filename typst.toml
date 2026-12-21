@@ -1,24 +1,24 @@
 [package]
 compiler = "0.15.0"
 name = "dhbw-oderso"
-version = "2.4.2"
+version = "3.0.0"
 entrypoint = "template/lib.typ"
 authors = ["dhbw-typst"]
 license = "MIT"
 description = "All kinds of theses at DHBW and IHK"
 repository = "https://github.com/dhbw-typst/oderso-template"
 keywords = [
-    "DHBW",
-    "template",
-    "Praxisarbeit",
-    "Studienarbeit",
-    "Bachelorarbeit",
-    "Bachelor's Thesis",
-    "Bachelor",
-    "Final Thesis",
-    "IHK",
-    "Praxisbericht",
-    "Projektarbeit",
+  "DHBW",
+  "template",
+  "Praxisarbeit",
+  "Studienarbeit",
+  "Bachelorarbeit",
+  "Bachelor's Thesis",
+  "Bachelor",
+  "Final Thesis",
+  "IHK",
+  "Praxisbericht",
+  "Projektarbeit",
 ]
 categories = ["thesis", "paper", "report"]
 disciplines = ["engineering", "computer-science"]
