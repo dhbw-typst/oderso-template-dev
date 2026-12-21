@@ -46,8 +46,15 @@ jobs:
             fi
 
             file_name=$(basename "$diff" .pdf | sed 's/^diff-pdf-//')
+            if [[ "$file_name" == example-* ]]; then
+              document="examples/${file_name#example-}.typ"
+            elif [[ "$file_name" == main-* ]]; then
+              document="template/${file_name}.typ"
+            else
+              document="${file_name}.typ"
+            fi
             echo "Found diff for ${file_name}"
-            BODY="${BODY}\n> - \`${file_name}\` — download [\`diff-pdf-${file_name}.pdf\`](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }})"
+            BODY="${BODY}\n> - \`${document}\` — download [\`diff-pdf-${file_name}.pdf\`](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }})"
             HAS_DIFF=true
           done
 

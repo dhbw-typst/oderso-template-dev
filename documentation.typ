@@ -363,7 +363,7 @@
   ]
 ]
 #pagebreak()
-#outline(title: [Contents], depth: 2)
+#outline(title: [Contents])
 #pagebreak()
 
 #let shown-namespaces = ()

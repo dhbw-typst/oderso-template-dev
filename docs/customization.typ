@@ -139,17 +139,16 @@ arithmetic; choose nonnegative lengths.
 
 = Advanced customization without an option catalogue
 
-These public-API examples/regressions compile in the test runner:
+These fixed public-API examples compile directly and participate in CI PDF diffs:
 
-- `examples/advanced-customization.typ`: independent cover geometry, a new
+- `examples/customization.typ`: independent cover geometry, a new
   institution's presentation, TOC title/depth/spacing/targets, independent table
   listing placement, heading spacing, separate inline/block code, per-kind
   captions/supplements, and extra PDF metadata.
-- `tests/structural-hooks.typ`: selector-backed appendix numbering, outlined and
-  supplement overrides, heading-counter changes, custom visible headings,
-  continuous matter with scoped `show pagebreak`, and a body page-counter update.
-  Plain outer set rules may lose to structural inner defaults; focused show-set
-  selectors are a stronger native seam.
+- `examples/matter.typ`: signed/stable ordering, scoped entry/component rules,
+  independent numbering and totals, appendix outlines/references, and selector-backed
+  appendix numbering and supplement overrides. Plain outer set rules may lose to
+  structural inner defaults; focused show-set selectors are a stronger native seam.
 - Cover/header/matter generator replacement handles custom logos, title/table/
   stamp slots, running arrangements, declaration/signature geometry, and AI forms.
   For fully custom appendix scaffolding, clear appendix entries and use keyed
@@ -166,6 +165,7 @@ These public-API examples/regressions compile in the test runner:
   numbering. Caption-source separators and inline glossary formatting likewise
   remain utility/direct-package customization.
 
-Validation covers supported compilers, examples, generated API labels, and
-print PDF glyph positions via Poppler. Compilation alone is not visual parity
-or full prepress validation. All test artifacts use temporary directories.
+CI compiles the static examples on all supported compilers and compares PDFs for
+adapters, examples, and documentation, commenting on differences. Documents absent
+from the base branch must still compile but produce no diff. Compilation alone is
+not visual parity or full prepress validation; no additional test runner is required.

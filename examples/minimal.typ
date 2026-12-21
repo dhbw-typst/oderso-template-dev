@@ -1,12 +1,12 @@
-// Base rendering: no implicit theme, cover, outline, header, or footer.
+// Base rendering without a theme, institution, or optional features.
 #import "../template/template/lib.typ": project
 
 #show: project.with()
 
 = Minimal document
 
-This example uses only the base template. Typography and layout retain Typst's
-defaults because no theme or institution is selected.
+This document retains Typst's default typography and layout. There is no
+implicit cover, outline, header, or footer.
 
 == Basic content
 

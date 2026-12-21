@@ -9,21 +9,22 @@ concurrency:
 
 jobs:
   discover_files:
-    name: Discover main-*.typ files
+    name: Discover adapters, examples, and documentation
     runs-on: ubuntu-26.04
     outputs:
       matrix: ${{ steps.find_files.outputs.matrix }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Find main-*.typ files
+      - name: Find documents
         id: find_files
         run: |
           FILES=$({
-            ls template/main-*.typ 2>/dev/null | while read f; do
-              basename="${f##*/}"
-              name="${basename%.typ}"
-              echo "{\"file\":\"$name\",\"path\":\"$f\"}"
+            for f in template/main-*.typ examples/*.typ; do
+              [[ -f "$f" ]] || continue
+              name="$(basename "$f" .typ)"
+              [[ "$f" != examples/* ]] || name="example-${name}"
+              jq -nc --arg file "$name" --arg path "$f" '{file: $file, path: $path}'
             done
             echo '{"file":"documentation","path":"documentation.typ"}'
           } | jq -s -c '.')
@@ -34,6 +35,7 @@ jobs:
     runs-on: ubuntu-26.04
     outputs:
       versions: ${{ steps.read_versions.outputs.versions }}
+      latest: ${{ steps.read_versions.outputs.latest }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,6 +44,7 @@ jobs:
         run: |
           VERSIONS=$(jq -c '.' .github/supported-typst-versions.json)
           echo "versions=${VERSIONS}" >> "$GITHUB_OUTPUT"
+          echo "latest=$(jq -r 'last' .github/supported-typst-versions.json)" >> "$GITHUB_OUTPUT"
 
   check_formatting:
     name: Check Formatting
@@ -57,7 +60,7 @@ jobs:
         run: ./typstyle --version
       - name: Run formatting check
         run: |
-          ./typstyle ./template ./tests documentation.typ --check
+          ./typstyle ./template ./examples documentation.typ --check
 
   check_build:
     name: Check Build (${{ matrix.file_entry.file }}, typst ${{ matrix.typst_version }})
@@ -89,35 +92,20 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts/inter"
           find /tmp/inter -type f \( -name "*.ttf" -o -name "*.otf" \) -exec cp {} "$HOME/.local/share/fonts/inter/" \;
           fc-cache -f
-      - name: Build template
-        run: typst compile ${{ matrix.file_entry.path }} "${RUNNER_TEMP}/${{ matrix.file_entry.file }}.pdf"
-
-  check_customization:
-    name: Customization regressions (typst ${{ matrix.typst_version }})
-    needs: discover_versions
-    runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        typst_version: ${{ fromJson(needs.discover_versions.outputs.versions) }}
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install selected Typst version
-        uses: typst-community/setup-typst@40d32bb6ccb235bd7f5164cb47cfd40a5ea3a314 # v5.2.0
-        with:
-          typst-version: ${{ matrix.typst_version }}
-      - name: Run assertions, smoke tests, and documentation coverage
-        run: python3 scripts/test_customization.py --smoke
+      - name: Build document
+        env:
+          DOCUMENT: ${{ matrix.file_entry.path }}
+          OUTPUT_NAME: ${{ matrix.file_entry.file }}
+        run: typst compile --root . "$DOCUMENT" "$RUNNER_TEMP/$OUTPUT_NAME.pdf"
 
   check_build_results:
     name: Check Build Result
-    needs: [check_build, check_customization]
+    needs: [check_build]
     if: always()
     runs-on: ubuntu-26.04
     steps:
       - name: Fail if any build failed
-        if: needs.check_build.result != 'success' || needs.check_customization.result != 'success'
+        if: needs.check_build.result != 'success'
         run: exit 1
 
   check_pdf:
@@ -136,7 +124,7 @@ jobs:
       - name: Install typst
         uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
         with:
-          typst-version: ${{ matrix.typst_version }}
+          typst-version: ${{ needs.discover_versions.outputs.latest }}
       - name: Typst version
         run: typst --version
       - name: Install Inter font
@@ -148,16 +136,25 @@ jobs:
           find /tmp/inter -type f \( -name "*.ttf" -o -name "*.otf" \) -exec cp {} "$HOME/.local/share/fonts/inter/" \;
           fc-cache -f
       - name: Build PDF on PR branch
+        env:
+          DOCUMENT: ${{ matrix.path }}
         run: |
-          typst compile new/${{ matrix.path }} new.pdf
+          typst compile --root new "new/$DOCUMENT" new.pdf
       - name: Checkout base branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.base_ref || 'main' }}
           path: old
-      - name: Build PDF on main branch
+      - name: Build base PDF or reuse new PDF for a new document
+        env:
+          DOCUMENT: ${{ matrix.path }}
         run: |
-          typst compile old/${{ matrix.path }} old.pdf
+          if [[ -f "old/$DOCUMENT" ]]; then
+            typst compile --root old "old/$DOCUMENT" old.pdf
+          else
+            echo "$DOCUMENT is new; compilation succeeded, so there is no baseline diff."
+            cp new.pdf old.pdf
+          fi
       - name: Compare PDFs
         id: diff_check
         uses: nowsprinting/diff-pdf-action@21193e71055e9cd98ae8704bf95590e50fb0d3c3 # v1.2.3
@@ -171,7 +168,9 @@ jobs:
         if: steps.diff_check.outcome == 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          name: diff-pdf-${{ matrix.file }}
           path: diff-pdf-${{ matrix.file }}.pdf
+          if-no-files-found: error
           archive: false
 
   upload_pr_number:

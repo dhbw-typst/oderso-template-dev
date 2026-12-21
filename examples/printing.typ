@@ -1,30 +1,56 @@
+// Fixed duplex proof: asymmetric margins, binding, physical parity, and running components.
 #import "../template/template/lib.typ": *
 
-// typst compile --root . --input print=true examples/printing.typ proof.pdf
-// The same configuration produces screen output with --input print=false.
 #show: project.with(
   theme.spotless(),
   general.metadata(
     title-long: "Duplex proof",
     title-short: "Proof",
-    authors: ((firstname: "Jane", lastname: "Doe"),),
+    submission-date: "24.12.2026",
     digital-only: true,
     digital-submission: true,
   ),
-  component.page(margin: (left: 25mm, right: 20mm, y: 25mm)),
-  feature.print(
-    enable: sys.inputs.at("print", default: "false") == "true",
-    two-sided: true,
-    binding-space: 5mm,
-  ),
+  general.layout(paper: "a5"),
+  component.page(margin: (left: 25mm, right: 20mm, y: 20mm)),
+  component.body.footer(show-total-pages: true),
+  component.coversheet(generator-function: cfg => align(center + horizon)[
+    #text(24pt, cfg.general.metadata.title-long)
+    A fixed printed proof with five millimeters of binding space.
+  ]),
+  frontbackmatter.toc(enable: false),
+  frontbackmatter.acknowledgements(generator-function: cfg => [
+    #heading(numbering: none)[Long front matter]
+    #lorem(400)
+  ]),
+  feature.print(two-sided: true, binding-space: 5mm),
+  component.appendix.entries(appendices: (
+    (
+      title: [Measurements],
+      reference: "print-annex",
+      text: [
+        The appendix starts on a physical odd page, independently of its displayed number.
+        #table(
+          columns: 2,
+          [Trial], [Value],
+          [1], [42],
+        )
+      ],
+    ),
+  )),
 )
 
 = First chapter
+
 Printing mirrors resolved margins and reserves binding space. Physical parity
-includes the cover and frontmatter, despite section numbering resets.
+includes the cover and long front matter, despite section numbering resets.
+The theme places running numbers on the outside.
 
 #pagebreak()
-This is the verso of the chapter's first page in duplex output.
+
+This is the verso of the chapter's first page. Its inner and outer margins swap
+sides, while body numbering continues.
 
 = Second chapter
-A printed proof does not change submission metadata or declaration wording.
+
+Chapters and appendices start on recto pages. The measurements are provided in
+@print-annex. A printed proof changes layout, not digital submission metadata.
