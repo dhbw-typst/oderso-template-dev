@@ -22,30 +22,11 @@
   config.validation.validate-enable(enable)
   config.validation.validate-position(position)
   config.validation.validate-generator(generator-function)
-  assert(
-    entries == config.util.default-value or type(entries) == array,
-    message: "`entries` must be an array of AI tool dicts, got "
-      + repr(entries)
-      + " of type "
-      + str(type(entries)),
+  config.validation.validate-entries(
+    entries,
+    "entries",
+    required-keys: ("tool", "usage"),
   )
-  for (i, entry) in (
-    if entries == config.util.default-value { () } else { entries }
-  ).enumerate() {
-    assert(
-      type(entry) == dictionary,
-      message: "`entries` at index "
-        + str(i)
-        + " must be a dictionary, got "
-        + repr(entry),
-    )
-    if "tool" not in entry {
-      panic("`entries` at index " + str(i) + " is missing required key `tool`")
-    }
-    if "usage" not in entry {
-      panic("`entries` at index " + str(i) + " is missing required key `usage`")
-    }
-  }
   return (
     frontbackmatter: (
       ai-acknowledgement: config.util.get-dict-without-default((

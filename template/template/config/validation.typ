@@ -1,6 +1,58 @@
 
 #import "util.typ": default-value
 
+/// Asserts that `value` is either the default sentinel or an array.
+#let validate-array(value, var-name) = {
+  assert(
+    value == default-value or type(value) == array,
+    message: "`"
+      + var-name
+      + "` must be an array, got "
+      + repr(value)
+      + " of type "
+      + str(type(value)),
+  )
+}
+
+/// Validate dictionary entries and their required keys without constraining values.
+#let validate-entries(entries, var-name, required-keys: ()) = {
+  validate-array(entries, var-name)
+  if entries == default-value { return }
+  for (i, entry) in entries.enumerate() {
+    let entry-name = "`" + var-name + "` entry at index " + str(i)
+    assert(
+      type(entry) == dictionary,
+      message: entry-name + " must be a dictionary, got " + repr(entry),
+    )
+    for key in required-keys {
+      assert(
+        key in entry,
+        message: entry-name + " is missing required key `" + key + "`",
+      )
+    }
+  }
+}
+
+/// Abstracts require a language code, a display name, and text.
+#let validate-abstracts(abstracts) = {
+  validate-entries(
+    abstracts,
+    "abstracts",
+    required-keys: ("lang", "lang-display", "text"),
+  )
+  if abstracts == default-value { return }
+  for (i, entry) in abstracts.enumerate() {
+    assert(
+      type(entry.lang) == str,
+      message: "`abstracts` entry at index "
+        + str(i)
+        + " has `lang` of type "
+        + str(type(entry.lang))
+        + ", expected string (ISO 639 code)",
+    )
+  }
+}
+
 /// Asserts that `position` is either the default sentinel or an integer.
 /// Negative values place the component in the frontmatter; zero and positive
 /// values place it in the backmatter. Signed positions sort in ascending order.

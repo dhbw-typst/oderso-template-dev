@@ -58,13 +58,7 @@
   /// Named local hooks: show-key, show-order, show-fun, show-enable. -> arguments
   ..rules,
 ) = {
-  assert(
-    abbreviations == config.util.default-value or type(abbreviations) == array,
-    message: "`abbreviations` must be an array of glossarium entries, got "
-      + repr(abbreviations)
-      + " of type "
-      + str(type(abbreviations)),
-  )
+  config.validation.validate-array(abbreviations, "abbreviations")
   config.validation.validate-position(position)
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
@@ -98,13 +92,7 @@
   /// Named local hooks: show-key, show-order, show-fun, show-enable. -> arguments
   ..rules,
 ) = {
-  assert(
-    glossary == config.util.default-value or type(glossary) == array,
-    message: "`glossary` must be an array of glossarium entries, got "
-      + repr(glossary)
-      + " of type "
-      + str(type(glossary)),
-  )
+  config.validation.validate-array(glossary, "glossary")
   config.validation.validate-position(position)
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)
@@ -164,53 +152,7 @@
   /// Named local hooks: show-key, show-order, show-fun, show-enable. -> arguments
   ..rules,
 ) = {
-  if abstracts != config.util.default-value {
-    assert(
-      type(abstracts) == array,
-      message: "`abstracts` must be an array, got "
-        + repr(abstracts)
-        + " of type "
-        + str(type(abstracts)),
-    )
-    for (i, entry) in abstracts.enumerate() {
-      assert(
-        type(entry) == dictionary,
-        message: "`abstracts` entry at index "
-          + str(i)
-          + " must be a dictionary, got "
-          + repr(entry),
-      )
-      if "lang" not in entry {
-        panic(
-          "`abstracts` entry at index "
-            + str(i)
-            + " is missing required key `lang`",
-        )
-      }
-      if "lang-display" not in entry {
-        panic(
-          "`abstracts` entry at index "
-            + str(i)
-            + " is missing required key `lang-display`",
-        )
-      }
-      if "text" not in entry {
-        panic(
-          "`abstracts` entry at index "
-            + str(i)
-            + " is missing required key `text`",
-        )
-      }
-      assert(
-        type(entry.lang) == str,
-        message: "`abstracts` entry at index "
-          + str(i)
-          + " has `lang` of type "
-          + str(type(entry.lang))
-          + ", expected string (ISO 639 code)",
-      )
-    }
-  }
+  config.validation.validate-abstracts(abstracts)
   config.validation.validate-position(position)
   config.validation.validate-enable(enable)
   config.validation.validate-generator(generator-function)

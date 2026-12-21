@@ -31,41 +31,17 @@
   config.validation.validate-enable(enable)
   config.validation.validate-position(position)
   config.validation.validate-generator(generator-function)
-  assert(
-    authors == config.util.default-value or type(authors) == array,
-    message: "`authors` must be an array of per-author AI declaration dicts, got "
-      + repr(authors)
-      + " of type "
-      + str(type(authors)),
-  )
-  for (i, entry) in (
-    if authors == config.util.default-value { () } else { authors }
-  ).enumerate() {
-    assert(
-      type(entry) == dictionary,
-      message: "`authors` entry at index "
-        + str(i)
-        + " must be a dictionary, got "
-        + repr(entry),
-    )
-    for key in (
+  config.validation.validate-entries(
+    authors,
+    "authors",
+    required-keys: (
       "product-name",
       "topic",
       "topic-editing",
       "research",
       "design",
-    ) {
-      if key not in entry {
-        panic(
-          "`authors` entry at index "
-            + str(i)
-            + " is missing required key `"
-            + key
-            + "`",
-        )
-      }
-    }
-  }
+    ),
+  )
   return (
     frontbackmatter: (
       ai-declaration-form: config.util.get-dict-without-default((
